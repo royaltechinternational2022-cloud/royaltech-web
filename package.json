@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "RoyalTech — flagship marketing site for royaltech.no",
   "scripts": {
-    "build": "node build.mjs",
-    "pages": "node build/pages.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "pages": "node tools/pages.mjs",
     "start": "npx serve -l 4321 ."
   },
   "repository": {
