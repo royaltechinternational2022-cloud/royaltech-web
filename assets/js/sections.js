@@ -456,30 +456,85 @@ window.RTSections = (function () {
       </article>`).join('');
   }
 
-  /* ============ FAQ ============ */
+  /* ============ FAQ — the ledger ============ */
+  /* Questions are an index down the left; the answer turns in like a
+     page. Deliberately not an accordion: the answer keeps one stable
+     position, so reading question three does not push question four
+     down the screen. */
   function faq() {
-    const el = $('#faq'); if (!el) return;
-    el.innerHTML = D.faq.map(([q, a], i) => `
-      <div class="fq reveal">
-        <button class="fq__q" aria-expanded="false" aria-controls="fa${i}">${q}<span class="fq__ic"></span></button>
-        <div class="fq__a" id="fa${i}"><p>${a}</p></div>
-      </div>`).join('');
+    const index = $('#faqIndex'), leaf = $('#faqLeaf'), ask = $('#faqAsk');
+    if (!index) return;
 
-    el.addEventListener('click', e => {
-      const b = e.target.closest('.fq__q'); if (!b) return;
-      const item = b.parentElement, panel = b.nextElementSibling;
-      const open = item.classList.toggle('on');
-      b.setAttribute('aria-expanded', String(open));
-      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
-      $$('.fq', el).forEach(o => {
-        if (o !== item && o.classList.contains('on')) {
-          o.classList.remove('on');
-          $('.fq__q', o).setAttribute('aria-expanded', 'false');
-          $('.fq__a', o).style.maxHeight = '0px';
-        }
+    const ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+    let active = -1;
+
+    index.innerHTML = D.faq.map(([q], i) => `
+      <li>
+        <button class="lq" role="tab" aria-selected="false" data-i="${i}" data-cursor="Read">
+          <span class="lq__num">${ROMAN[i] || i + 1}</span>
+          <span class="lq__q">${q}</span>
+          <span class="lq__rule" aria-hidden="true"></span>
+        </button>
+      </li>`).join('');
+
+    function show(i, silent) {
+      if (i === active) return;
+      const item = D.faq[i];
+      if (!item) return;
+      active = i;
+
+      $$('.lq', index).forEach((b, k) => {
+        const on = k === i;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
       });
-      U.Sound.click();
+
+      // turn the page: swing out, swap, swing in
+      leaf.classList.add('turning');
+      setTimeout(() => {
+        leaf.innerHTML = `
+          <span class="leaf__num">${ROMAN[i] || i + 1}</span>
+          <h3>${item[0]}</h3>
+          <p>${item[1]}</p>
+          <div class="leaf__foot">
+            <span>Still unclear?</span>
+            <button type="button" class="leaf__ask" data-q="${item[0].replace(/"/g, '&quot;')}">Ask ROYA about this &#8594;</button>
+          </div>`;
+        leaf.classList.remove('turning');
+      }, U.reduced ? 0 : 260);
+
+      if (!silent) U.Sound.click();
+    }
+
+    index.addEventListener('click', e => {
+      const b = e.target.closest('.lq');
+      if (b) show(parseInt(b.dataset.i, 10));
     });
+
+    // arrow keys walk the index, as a tablist should
+    index.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const next = (active + (e.key === 'ArrowDown' ? 1 : -1) + D.faq.length) % D.faq.length;
+      show(next);
+      $$('.lq', index)[next].focus();
+    });
+
+    leaf.addEventListener('click', e => {
+      const b = e.target.closest('.leaf__ask');
+      if (b && window.RTAsk) window.RTAsk(b.dataset.q);
+    });
+
+    if (ask) ask.addEventListener('submit', e => {
+      e.preventDefault();
+      const input = $('#faqAskInput');
+      const q = input.value.trim();
+      if (!q) { input.focus(); return; }
+      input.value = '';
+      if (window.RTAsk) window.RTAsk(q);
+    });
+
+    show(0, true);
   }
 
   return { marquee, capabilities, work, process, orbit, globe, voices, plans, posts, faq };

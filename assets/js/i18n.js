@@ -10,12 +10,16 @@
 window.RTi18n = (function () {
   'use strict';
 
-  const LANGS = [
-    { code: 'en', label: 'EN', name: 'English',  html: 'en' },
-    { code: 'no', label: 'NO', name: 'Norsk',    html: 'nb' },
-    { code: 'ta', label: 'TA', name: 'தமிழ்',     html: 'ta', font: 'Noto+Sans+Tamil:wght@300;400;500;600' },
-    { code: 'si', label: 'SI', name: 'සිංහල',    html: 'si', font: 'Noto+Sans+Sinhala:wght@300;400;500;600' }
+  /* Tamil and Sinhala are written and working, but held back from the
+     menu until the Colombo team has proofread them. Flip `live` to true
+     to publish either one — nothing else needs changing. */
+  const ALL = [
+    { code: 'en', label: 'EN', name: 'English',  html: 'en', live: true },
+    { code: 'no', label: 'NO', name: 'Norsk',    html: 'nb', live: true },
+    { code: 'ta', label: 'TA', name: 'தமிழ்',     html: 'ta', font: 'Noto+Sans+Tamil:wght@300;400;500;600', live: false },
+    { code: 'si', label: 'SI', name: 'සිංහල',    html: 'si', font: 'Noto+Sans+Sinhala:wght@300;400;500;600', live: false }
   ];
+  const LANGS = ALL.filter(l => l.live);
 
   const dict = {
     /* ------------------------------- NORSK ------------------------------- */
@@ -171,7 +175,7 @@ window.RTi18n = (function () {
   }
 
   function apply(lang) {
-    const def = LANGS.find(l => l.code === lang) || LANGS[0];
+    const def = ALL.find(l => l.code === lang && l.live) || LANGS[0];
     cur = def.code;
     ensureFont(cur);
 

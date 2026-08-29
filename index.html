@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="assets/css/sections.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"RoyalTech","url":"https://royaltech.no/","logo":"https://royaltech.no/assets/img/icon-512.png","description":"Technology partner for websites, custom software, SaaS, ERP, AI engines, cloud, cybersecurity and digital growth.","email":["info@royaltech.no","vishaal@royaltech.no"],"address":[{"@type":"PostalAddress","addressLocality":"Oslo","addressCountry":"NO"},{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},{"@type":"PostalAddress","addressLocality":"Colombo","addressCountry":"LK"}],"areaServed":["NO","GB","LK","EU"],"knowsLanguage":["en","nb","si","ta"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"RoyalTech","url":"https://royaltech.no/","logo":"https://royaltech.no/assets/img/icon-512.png","description":"Technology partner for websites, custom software, SaaS, ERP, AI engines, cloud, cybersecurity and digital growth.","email":"info@royaltech.no","address":[{"@type":"PostalAddress","addressLocality":"Oslo","addressCountry":"NO"},{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},{"@type":"PostalAddress","addressLocality":"Colombo","addressCountry":"LK"}],"areaServed":["NO","GB","LK","EU"],"knowsLanguage":["en","nb","si","ta"]}
 </script>
 </head>
 <body>
@@ -427,13 +427,26 @@
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="section" id="faq">
-  <div class="wrap wrap--narrow">
+<section class="section section--faq" id="faq">
+  <div class="wrap">
     <header class="shead reveal">
       <span class="shead__num">11</span>
       <h2 class="shead__title" data-i18n="faq.title">Questions, answered</h2>
+      <p class="shead__sub" data-i18n="faq.sub">The four we are asked most often. Anything else goes straight to ROYA, or to a person.</p>
     </header>
-    <div class="faq" id="faq"></div>
+
+    <div class="ledger reveal">
+      <ol class="ledger__index" id="faqIndex" role="tablist" aria-label="Questions"></ol>
+      <div class="ledger__stage">
+        <article class="ledger__leaf" id="faqLeaf" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </div>
+
+    <form class="askbar reveal" id="faqAsk" autocomplete="off">
+      <span class="askbar__label">Not covered here?</span>
+      <input id="faqAskInput" placeholder="Ask your own question…" aria-label="Ask your own question">
+      <button class="btn btn--primary btn--sm" type="submit">Ask ROYA <svg viewBox="0 0 24 24" class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
   </div>
 </section>
 
@@ -450,13 +463,9 @@
           <li><span>Norway</span><b>Oslo &mdash; headquarters</b></li>
           <li><span>United Kingdom</span><b>London &mdash; client services</b></li>
           <li><span>Sri Lanka</span><b>Colombo &mdash; engineering &amp; 24/7</b></li>
-          <li><span>Languages</span><b>English &middot; Norsk &middot; தமிழ் &middot; සිංහල</b></li>
+          <li><span>Languages</span><b>English, Norwegian, Tamil and Sinhala</b></li>
           <li><span>Response</span><b>Under 24 hours on business days</b></li>
         </ul>
-        <div class="contact__seal">
-          <img src="assets/img/crest-128.png" alt="" width="128" height="141">
-          <div><b>Delivery guarantee</b><span>If we miss a milestone we agreed and the cause is on our side, you do not pay for that sprint.</span></div>
-        </div>
       </div>
 
       <form class="form reveal" id="form" novalidate>
@@ -495,7 +504,6 @@
           <a href="#work">Work</a><a href="#process">Process</a><a href="#presence">Presence</a>
           <a href="#insights">Field notes</a><a href="careers.html">Careers</a><a href="#contact">Contact</a></div>
         <div><h5>Contact</h5>
-          <a href="mailto:vishaal@royaltech.no">vishaal@royaltech.no</a>
           <a href="mailto:info@royaltech.no">info@royaltech.no</a>
           <a href="#contact">Start a project</a>
           <a href="careers.html">Work with us</a></div>
@@ -533,6 +541,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+  /* Runtime wiring. Both endpoints degrade gracefully: without a
+     backend the form opens the visitor's mail client, and ROYA runs
+     on its local engine. See api/contact.js and api/roya.js. */
+  window.RT_FORM_ENDPOINT = '/api/contact';
+  // window.RT_AI = { endpoint: '/api/roya' };   // enable once ANTHROPIC_API_KEY is set
+</script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/gl.js"></script>

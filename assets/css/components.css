@@ -252,7 +252,7 @@ html[data-theme="light"] #themeBtn .i--moon{display:block}
 .contact__seal img{width:44px;height:auto;flex:none;filter:drop-shadow(0 0 14px rgba(201,162,39,.4))}
 
 /* ---------- footer logo ---------- */
-.foot__logo{width:210px;height:auto;margin-bottom:6px}
+.foot__logo{width:148px;height:auto;margin-bottom:2px}
 html[data-theme="light"] .foot__logo,
 html[data-theme="light"] .brand__crest,
 html[data-theme="light"] .contact__seal img,
@@ -332,3 +332,8 @@ html[data-lang="ta"] .hero__title .line,html[data-lang="si"] .hero__title .line{
 @media(max-width:400px){
   .chip--k{display:none}
 }
+
+/* Honeypot. Off-screen rather than display:none, because some bots
+   skip hidden fields; aria-hidden and tabindex keep it away from
+   keyboard and screen-reader users. */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

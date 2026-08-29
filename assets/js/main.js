@@ -187,7 +187,7 @@
     const wrap = $('#formSteps'), prog = $('#formProg'), next = $('#formNext'), back = $('#formBack');
     if (!wrap) return;
 
-    const data = { needs: [], name: '', company: '', email: '', region: '', when: '', msg: '', blueprint: null };
+    const data = { needs: [], name: '', company: '', email: '', region: '', when: '', msg: '', website: '', blueprint: null };
     let step = 0;
 
     const NEEDS = [['web', 'Website'], ['software', 'Custom software'], ['mobile', 'Mobile app'],
@@ -200,6 +200,7 @@
         <div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(128px,1fr))">
           ${NEEDS.map(n => `<button type="button" class="opt${data.needs.includes(n[0]) ? ' on' : ''}" data-need="${n[0]}"><b>${n[1]}</b></button>`).join('')}
         </div>
+        <div class="hp" aria-hidden="true"><label>Do not fill this in<input id="fHp" tabindex="-1" autocomplete="off"></label></div>
         <div class="field" style="margin-top:20px"><label for="fMsg">Tell us the problem</label>
           <textarea id="fMsg" placeholder="What are you trying to achieve, and what is in the way?">${data.msg}</textarea></div>`,
 
@@ -234,6 +235,7 @@
 
     function collect() {
       const m = $('#fMsg'); if (m) data.msg = m.value;
+      const hp = $('#fHp'); if (hp) data.website = hp.value;
       const b = $('#fRegion'); if (b) data.region = b.value;
       const w = $('#fWhen'); if (w) data.when = w.value;
       const n = $('#fName'); if (n) data.name = n.value.trim();
@@ -264,11 +266,19 @@
       // POST when an endpoint is configured; otherwise offer an email handoff.
       let sent = false;
       if (window.RT_FORM_ENDPOINT) {
+        $('#formNext').disabled = true;
+        $('#formNext').textContent = 'Sending…';
         try {
           const r = await fetch(window.RT_FORM_ENDPOINT, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
           });
           sent = r.ok;
+          if (r.status === 429) {
+            $('#formNext').disabled = false;
+            $('#formNext').textContent = 'Send the brief →';
+            U.toast('That went through a moment ago — give it a few seconds.', 4000);
+            return;
+          }
         } catch (e) { sent = false; }
       }
 
@@ -282,8 +292,8 @@
         <div class="form__done">
           <div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
           <h3>Brief received${data.name ? ', ' + data.name.split(' ')[0] : ''}.</h3>
-          <p>${sent ? 'A senior engineer will reply within one working day.'
-                    : 'Confirm by sending it from your own mail client — that way you have a copy of the thread too.'}</p>
+          <p>${sent ? 'It is with the team at info@royaltech.no. A senior engineer will reply within one working day.'
+                    : 'One last step — send it from your own mail client, which also leaves you a copy of the thread.'}</p>
           <div class="form__summary">${summary.map(s => `<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
           ${sent ? '' : `<a class="btn btn--primary btn--sm" href="mailto:info@royaltech.no?subject=${encodeURIComponent('Project brief — ' + (data.company || data.name))}&body=${body}">Send from my email client &#8594;</a>`}
         </div>`;
@@ -596,6 +606,11 @@
 
     // language
     const langBtn = $('#langBtn'), langMenu = $('#langMenu');
+    // The menu is built from the live language list, so hiding a language
+    // is a one-line change in i18n.js rather than an edit in two places.
+    langMenu.innerHTML = window.RTi18n.LANGS.map(l =>
+      '<button role="menuitemradio" aria-checked="false" data-lang-opt="' + l.code + '">' +
+      l.name + '<em>' + l.label + '</em></button>').join('');
     let savedLang = null;
     try { savedLang = localStorage.getItem('rt-lang'); } catch (e) {}
     if (savedLang && window.RTi18n.LANGS.some(l => l.code === savedLang)) window.RTi18n.apply(savedLang);

@@ -293,8 +293,8 @@ window.RT = (function () {
   ];
 
   const contacts = [
-    { name:'Vishaal', role:'Founder — direct line', email:'vishaal@royaltech.no', note:'For new projects, partnerships and anything commercially sensitive.' },
-    { name:'The team', role:'General enquiries', email:'info@royaltech.no', note:'Support, careers, press and everything else. Answered within one working day.' }
+    { name:'RoyalTech', role:'Talk to us', email:'info@royaltech.no',
+      note:'New projects, support, careers and press. A senior engineer replies within one working day.' }
   ];
 
   const logos = ['Nordisk Forsikring','Meridian Freight','Ceylon Tea Exports','TerraVolt Grid','Boreal Living','Thames Care Trust','Fjordbank','Arctic Robotics','Lanka Logistics','Nordkraft Energi'];
@@ -378,6 +378,12 @@ window.RT = (function () {
       f:'Typical result: a production engine in about six weeks, deflecting 93% of tier-one requests.',
       a:[['Open the AI Studio','#ai'],['Discuss an AI engine','#contact']] },
 
+    { id:'commerce', k:['shopify','woocommerce','magento','shop','store','ecommerce','e-commerce','checkout','cart','online store','sell online','payment','vipps','klarna','stripe'],
+      t:'E-commerce and digital commerce is one of our four build practices:',
+      l:['Headless and composable storefronts, and Shopify builds','B2B portals with contract pricing and quoting','PIM, OMS and ERP integration so stock is true everywhere','Payments and local checkout — Vipps, Klarna, Stripe, PayHere','Marketplace and multi-vendor platforms','Conversion optimisation run as a measured programme'],
+      f:'We load test before peak season rather than after it. Typical result: median LCP under one second and revenue per session up 61%.',
+      a:[['E-commerce service','#capabilities'],['Talk about a store','#contact']] },
+
     { id:'saas', k:['saas','software as a service','multi-tenant','multitenant','subscription','product','platform product','billing'],
       t:'SaaS product engineering — the whole product, not just the app:',
       l:['Multi-tenant architecture and data isolation','Subscription billing, plans and entitlements','Self-serve onboarding and trial flows','Usage metering and in-product analytics','Admin consoles and customer back-office','White-label and reseller capability'],
@@ -434,7 +440,7 @@ window.RT = (function () {
 
     { id:'contact', k:['contact','call','meeting','talk','email','reach','speak','book','demo','get started','start','quote','proposal'],
       t:'The fastest route in:',
-      l:['<b>vishaal@royaltech.no</b> — Vishaal, founder, for new projects and partnerships','<b>info@royaltech.no</b> — everything else, answered within one working day','Use the brief below and you get a named engineer, not a queue','An NDA can be signed before the first call if you need one','The first call is 45 minutes with a senior engineer, free'],
+      l:['Email <b>info@royaltech.no</b> — answered within one working day','Use the brief below and it reaches the team directly, not a queue','An NDA can be signed before the first call if you need one','The first call is 45 minutes with a senior engineer, free'],
       f:'Tell me roughly what you are building and I can pre-fill the brief for you.',
       a:[['Open the brief','#contact'],['Design my solution','#architect']] },
 

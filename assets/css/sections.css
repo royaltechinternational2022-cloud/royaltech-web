@@ -302,18 +302,6 @@
 .post:hover .post__go{gap:12px}
 @media(max-width:900px){.posts{grid-template-columns:1fr}}
 
-/* ============ FAQ ============ */
-.fq{border-bottom:1px solid var(--line)}
-.fq__q{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 0;text-align:left;font-family:var(--f-display);font-size:clamp(16px,1.9vw,20px);letter-spacing:-.03em;transition:color .3s}
-.fq__q:hover{color:var(--au)}
-.fq__ic{position:relative;width:20px;height:20px;flex:none;margin-top:4px}
-.fq__ic::before,.fq__ic::after{content:"";position:absolute;background:currentColor;transition:transform .45s var(--e)}
-.fq__ic::before{left:0;top:9.2px;width:20px;height:1.6px}
-.fq__ic::after{left:9.2px;top:0;width:1.6px;height:20px}
-.fq.on .fq__ic::after{transform:rotate(90deg)}
-.fq__a{max-height:0;overflow:hidden;transition:max-height .55s var(--e)}
-.fq__a p{font-size:14.6px;color:var(--muted);padding-bottom:24px;max-width:720px;font-weight:300}
-
 /* ============ CONTACT ============ */
 /* the crest watermark below sits past the right edge, so the
    section clips it rather than widening the document */
@@ -627,3 +615,111 @@
 .dial__city{margin-top:9px}
 .dial__state{margin-top:7px}
 .dial__langs{margin-top:5px}
+
+/* ============================================================
+   FAQ — the ledger
+   An index down the left, the answer turning in like a page.
+   Not an accordion: the answer holds one position, so reading
+   question three never pushes question four down the screen.
+   ============================================================ */
+.section--faq{position:relative}
+.ledger{
+  display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(24px,4vw,56px);align-items:start;
+  perspective:1600px;
+}
+
+/* --- index --- */
+.ledger__index{position:relative;display:flex;flex-direction:column;gap:2px}
+.ledger__index::before{
+  content:"";position:absolute;right:calc(clamp(24px,4vw,56px) / -2);top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--line-2) 18%,var(--line-2) 82%,transparent);
+}
+.lq{
+  position:relative;display:grid;grid-template-columns:36px 1fr;align-items:baseline;gap:12px;
+  width:100%;text-align:left;padding:17px 14px 17px 4px;border-radius:10px;
+  transition:background .35s var(--e),color .35s;
+}
+.lq:hover{background:var(--glass)}
+.lq__num{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim);
+  transition:color .35s;padding-top:2px;
+}
+.lq__q{
+  font-family:var(--f-display);font-size:clamp(16px,1.75vw,20px);font-weight:500;
+  letter-spacing:-.01em;line-height:1.3;color:var(--muted);transition:color .35s;
+}
+.lq:hover .lq__q{color:var(--text)}
+.lq__rule{
+  position:absolute;left:4px;right:14px;bottom:6px;height:1px;background:var(--grad);
+  transform:scaleX(0);transform-origin:left;transition:transform .55s var(--e);
+}
+.lq.on .lq__q{color:var(--text)}
+.lq.on .lq__num{color:var(--au)}
+.lq.on .lq__rule{transform:scaleX(1)}
+
+/* --- the page --- */
+.ledger__stage{position:relative;transform-style:preserve-3d;min-height:280px}
+.ledger__leaf{
+  position:relative;padding:clamp(26px,3.2vw,40px);
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  background:
+    radial-gradient(420px 300px at 88% 8%,rgba(201,162,39,.07),transparent 66%),
+    var(--panel);
+  box-shadow:var(--shadow);
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .5s var(--e),opacity .35s var(--e);
+  overflow:hidden;
+}
+/* the crest, embossed faintly into the page */
+.ledger__leaf::after{
+  content:"";position:absolute;right:-14%;bottom:-22%;width:56%;aspect-ratio:1333/1468;
+  background:url("../img/crest-512.png") center/contain no-repeat;
+  opacity:.045;pointer-events:none;
+}
+.ledger__leaf.turning{transform:rotateY(-16deg) translateZ(-40px);opacity:0}
+.leaf__num{
+  display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;
+  color:var(--au);margin-bottom:16px;
+}
+.ledger__leaf h3{
+  font-family:var(--f-display);font-size:clamp(21px,2.5vw,29px);font-weight:500;
+  letter-spacing:-.015em;line-height:1.18;margin-bottom:16px;
+}
+.ledger__leaf p{font-size:15.4px;line-height:1.75;color:var(--muted);font-weight:300;position:relative}
+.leaf__foot{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--dim);position:relative;
+}
+.leaf__ask{
+  font-size:13px;color:var(--au);transition:color .3s,gap .3s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.leaf__ask:hover{color:var(--au-lit)}
+
+/* --- ask bar --- */
+.askbar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-top:clamp(24px,3vw,38px);padding:16px 18px;
+  border:1px solid var(--line);border-radius:100px;background:var(--glass);
+  transition:border-color .4s,background .4s;
+}
+.askbar:focus-within{border-color:var(--au);background:var(--glass-2)}
+.askbar__label{
+  font-family:var(--f-mono);font-size:9.6px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--dim);flex:none;padding-left:8px;
+}
+.askbar input{flex:1;min-width:180px;font-size:15px;background:none}
+.askbar input::placeholder{color:var(--dim)}
+
+@media(max-width:900px){
+  .ledger{grid-template-columns:1fr;gap:26px}
+  .ledger__index::before{display:none}
+  .ledger__index{border-bottom:1px solid var(--line);padding-bottom:10px}
+  .ledger__leaf{transform-origin:center top}
+  .ledger__leaf.turning{transform:translateY(-10px) scale(.99)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ledger__leaf,.ledger__leaf.turning{transform:none;opacity:1;transition:none}
+}
