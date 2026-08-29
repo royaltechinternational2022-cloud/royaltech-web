@@ -1,35 +1,40 @@
 /* ============================================================
    RoyalTech — Core: tokens, reset, ambient FX, cursor, boot
+   Palette sampled from the RoyalTech heraldic crest:
+   burnished gold on black, with a single cool accent held back
+   for live/system states so the gold never has to compete.
    ============================================================ */
 
 :root{
-  /* brand */
-  --royal:#3B47FF;
-  --royal-2:#6E5BFF;
-  --aurora:#22E5D6;
-  --gold:#F0C46A;
-  --rose:#FF5D8F;
+  /* --- brand gold, sampled from the crest --- */
+  --au-deep:#7A5B12;   /* shadowed edge of the gilding */
+  --au:#C9A227;        /* primary — the medallion ring  */
+  --au-lit:#F2DC96;    /* specular highlight            */
+  --au-pale:#FBF1D0;   /* faintest wash                 */
+  --ice:#9FBFC7;       /* the one cool note: live states */
+  --rose:#C9564F;      /* errors only                   */
 
-  /* dark surface scale (default) */
-  --bg:#04060C;
-  --bg-2:#070A14;
-  --panel:#0C1120;
-  --panel-2:#111830;
-  --line:rgba(255,255,255,.09);
-  --line-2:rgba(255,255,255,.16);
-  --text:#E9EDFB;
-  --muted:#8B94B2;
-  --dim:#5D6684;
+  /* --- black ground --- */
+  --bg:#050506;
+  --bg-2:#08080A;
+  --panel:#0D0D10;
+  --panel-2:#141418;
+  --line:rgba(242,220,150,.11);
+  --line-2:rgba(242,220,150,.22);
+  --text:#F3EEE2;      /* warm off-white, not pure white */
+  --muted:#9A927F;
+  --dim:#6B6558;
 
-  --glass:rgba(255,255,255,.045);
-  --glass-2:rgba(255,255,255,.075);
-  --shadow:0 30px 80px -30px rgba(0,0,0,.85);
-  --glow:0 0 0 1px rgba(110,91,255,.35), 0 20px 60px -20px rgba(59,71,255,.55);
+  --glass:rgba(242,220,150,.035);
+  --glass-2:rgba(242,220,150,.07);
+  --shadow:0 30px 80px -30px rgba(0,0,0,.9);
+  --glow:0 0 0 1px rgba(201,162,39,.4), 0 20px 60px -22px rgba(201,162,39,.42);
 
-  --grad:linear-gradient(115deg,var(--gold) 0%,var(--royal-2) 42%,var(--aurora) 100%);
-  --grad-2:linear-gradient(135deg,var(--royal) 0%,var(--royal-2) 55%,var(--aurora) 120%);
+  /* brushed-metal ramp: shadow, highlight, body, shadow */
+  --grad:linear-gradient(112deg,#7A5B12 0%,#F2DC96 34%,#C9A227 58%,#8C6A18 86%,#E8CE7E 100%);
+  --grad-2:linear-gradient(135deg,#8C6A18 0%,#C9A227 45%,#F2DC96 100%);
 
-  --f-display:'Sora',ui-sans-serif,system-ui,sans-serif;
+  --f-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --f-body:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
   --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
 
@@ -39,27 +44,31 @@
 
   --e:cubic-bezier(.22,1,.36,1);
   --e-in:cubic-bezier(.65,0,.35,1);
-  --t:.55s var(--e);
 }
 
+/* Parchment counterpart — the gold is darkened so it still
+   carries contrast against a light ground. */
 html[data-theme="light"]{
-  --bg:#F6F7FC;
-  --bg-2:#EEF0F8;
-  --panel:#FFFFFF;
-  --panel-2:#F3F5FC;
-  --line:rgba(10,14,26,.10);
-  --line-2:rgba(10,14,26,.18);
-  --text:#0A0E1A;
-  --muted:#54607F;
-  --dim:#8791AB;
-  --glass:rgba(10,14,26,.035);
-  --glass-2:rgba(10,14,26,.06);
-  --shadow:0 30px 70px -34px rgba(16,24,52,.32);
-  --glow:0 0 0 1px rgba(59,71,255,.22), 0 22px 50px -24px rgba(59,71,255,.35);
-  --royal:#2A34E0;
-  --royal-2:#5A46F0;
-  --aurora:#0FA9A0;
-  --gold:#B98B1F;
+  --au-deep:#6A4E0E;
+  --au:#8A6A18;
+  --au-lit:#B8912E;
+  --au-pale:#5C4712;
+  --ice:#43707A;
+  --bg:#FAF7EF;
+  --bg-2:#F2EDE0;
+  --panel:#FFFDF8;
+  --panel-2:#F5F0E3;
+  --line:rgba(30,22,6,.12);
+  --line-2:rgba(30,22,6,.22);
+  --text:#17130A;
+  --muted:#5A5140;
+  --dim:#857C6A;
+  --glass:rgba(30,22,6,.035);
+  --glass-2:rgba(30,22,6,.06);
+  --shadow:0 30px 70px -34px rgba(60,45,10,.3);
+  --glow:0 0 0 1px rgba(138,106,24,.3), 0 22px 50px -26px rgba(138,106,24,.4);
+  --grad:linear-gradient(112deg,#6A4E0E 0%,#C9A227 38%,#8A6A18 70%,#5C4712 100%);
+  --grad-2:linear-gradient(135deg,#6A4E0E 0%,#8A6A18 50%,#C9A227 100%);
 }
 
 /* ---------- reset ---------- */
@@ -84,12 +93,16 @@ button,input,textarea,select{font:inherit;color:inherit;background:none;border:n
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
-h1,h2,h3,h4,h5{font-family:var(--f-display);font-weight:600;line-height:1.06;letter-spacing:-.03em}
-::selection{background:var(--royal-2);color:#fff}
+h1,h2,h3,h4,h5{font-family:var(--f-display);font-weight:500;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+/* smaller headings live inside UI chrome, so they take the sans face */
+h4,h5,.capcard h3,.aicard h4,.stack__info h4,.plan h3,.post h3,.hub b,.mega__feature h3{
+  font-family:var(--f-body);letter-spacing:-.02em;font-weight:600;line-height:1.25
+}
+::selection{background:var(--au);color:#0B0902}
 
 svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-:focus-visible{outline:2px solid var(--aurora);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--au);outline-offset:3px;border-radius:6px}
 
 .skip{position:fixed;top:-100px;left:16px;z-index:9999;background:var(--panel);border:1px solid var(--line-2);padding:12px 18px;border-radius:10px;transition:top .3s}
 .skip:focus{top:16px}
@@ -100,12 +113,15 @@ svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;
 .section{position:relative;padding:clamp(80px,11vw,160px) 0;z-index:2}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
+/* hairline gold rule used between major bands */
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
+
 /* ---------- ambient ---------- */
-.fx-gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
-html[data-theme="light"] .fx-gl{opacity:.5}
+.fx-gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
+html[data-theme="light"] .fx-gl{opacity:.42}
 
 .fx-grain{
-  position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;
+  position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.045;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 8s steps(6) infinite;
   mix-blend-mode:overlay;
@@ -117,22 +133,22 @@ html[data-theme="light"] .fx-gl{opacity:.5}
 
 .fx-spot{
   position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(110,91,255,.13),transparent 62%);
+  background:radial-gradient(560px circle at var(--mx,50%) var(--my,40%),rgba(201,162,39,.10),transparent 62%);
   transition:background .18s linear;
 }
-html[data-theme="light"] .fx-spot{background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(59,71,255,.09),transparent 62%)}
+html[data-theme="light"] .fx-spot{background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(138,106,24,.08),transparent 62%)}
 
 /* ---------- scroll progress ---------- */
 .scrollbar{position:fixed;top:0;left:0;right:0;height:2px;z-index:900;pointer-events:none;background:transparent}
-.scrollbar i{display:block;height:100%;width:0%;background:var(--grad);box-shadow:0 0 14px rgba(110,91,255,.8)}
+.scrollbar i{display:block;height:100%;width:0%;background:var(--grad);box-shadow:0 0 14px rgba(201,162,39,.75)}
 
 /* ---------- custom cursor ---------- */
-.cursor{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .3s}
+.cursor{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;opacity:0;transition:opacity .3s}
 .cursor.on{opacity:1}
-.cursor__dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
-.cursor__ring{position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);transform:translate(-50%,-50%);transition:width .3s var(--e),height .3s var(--e),border-color .3s,background .3s}
-.cursor.hot .cursor__ring{width:64px;height:64px;background:rgba(255,255,255,.14);border-color:transparent}
-.cursor__label{position:absolute;transform:translate(-50%,-50%);font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .25s;white-space:nowrap}
+.cursor__dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--au-lit);transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(201,162,39,.9)}
+.cursor__ring{position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,162,39,.55);transform:translate(-50%,-50%);transition:width .3s var(--e),height .3s var(--e),border-color .3s,background .3s}
+.cursor.hot .cursor__ring{width:64px;height:64px;background:rgba(201,162,39,.12);border-color:rgba(242,220,150,.5)}
+.cursor__label{position:absolute;transform:translate(-50%,-50%);font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--au-lit);opacity:0;transition:opacity .25s;white-space:nowrap}
 .cursor.hot .cursor__label{opacity:1}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 
@@ -140,18 +156,17 @@ html[data-theme="light"] .fx-spot{background:radial-gradient(520px circle at var
 .boot{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .8s var(--e),visibility .8s}
 .boot.done{opacity:0;visibility:hidden}
 .boot__inner{width:min(420px,80vw);text-align:center}
-.crest{width:96px;height:96px;margin:0 auto 26px}
-.crest__p{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.6s var(--e) forwards}
-.crest__p:nth-child(2){animation-delay:.35s}
-@keyframes draw{to{stroke-dashoffset:0}}
+.boot__crest img{width:118px;height:auto;margin:0 auto 26px;filter:drop-shadow(0 0 34px rgba(201,162,39,.32));animation:crestIn 1.5s var(--e) both}
+@keyframes crestIn{from{opacity:0;transform:scale(.9) translateY(10px)}}
 .boot__log{font-family:var(--f-mono);font-size:11px;color:var(--dim);height:18px;letter-spacing:.06em;margin-bottom:14px}
-.boot__bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.boot__bar{height:1px;background:var(--line);overflow:hidden}
 .boot__bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .25s linear}
 .boot__pct{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:.1em}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e),transform .9s var(--e)}
 .reveal.in{opacity:1;transform:none}
+[data-split] .word{display:inline-block;white-space:nowrap}
 [data-split] .ch{display:inline-block;opacity:0;transform:translateY(.85em) rotateX(-55deg);transform-origin:top;transition:opacity .8s var(--e),transform .8s var(--e)}
 [data-split].in .ch{opacity:1;transform:none}
 
@@ -164,6 +179,9 @@ html[data-theme="light"] .fx-spot{background:radial-gradient(520px circle at var
 }
 .toast.on{transform:translate(-50%,0)}
 
+/* the hidden attribute must beat component display rules */
+[hidden]{display:none!important}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -171,9 +189,3 @@ html[data-theme="light"] .fx-spot{background:radial-gradient(520px circle at var
   .fx-grain{display:none}
 }
 html.no-fx .fx-gl,html.no-fx .fx-grain{display:none}
-
-/* the hidden attribute must beat component display rules */
-[hidden]{display:none!important}
-
-/* split-text words wrap as units */
-[data-split] .word{display:inline-block;white-space:nowrap}

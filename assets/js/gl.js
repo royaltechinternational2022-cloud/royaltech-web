@@ -65,15 +65,16 @@ void main(){
                 fbm(par * 2.1 + 3.4 * q + vec2(8.3, 2.8) - t * 1.1));
   float f = fbm(par * 1.9 + 3.6 * r);
 
-  // brand ramp: royal -> violet -> aurora, gold rim
-  vec3 royal  = vec3(0.231, 0.278, 1.000);
-  vec3 violet = vec3(0.431, 0.357, 1.000);
-  vec3 aurora = vec3(0.133, 0.898, 0.839);
-  vec3 gold   = vec3(0.941, 0.769, 0.416);
+  // brand ramp: deep bronze -> gold -> specular highlight,
+  // with a cool rim so the gold reads as metal, not amber light
+  vec3 bronze = vec3(0.180, 0.128, 0.030);   // deep shadowed bronze
+  vec3 gold   = vec3(0.788, 0.635, 0.153);   // #C9A227
+  vec3 lit    = vec3(0.949, 0.863, 0.588);   // #F2DC96
+  vec3 ice    = vec3(0.624, 0.749, 0.780);   // #9FBFC7
 
-  vec3 col = mix(royal * 0.30, violet, clamp(f * 1.55, 0.0, 1.0));
-  col = mix(col, aurora, clamp(length(r) * 0.62, 0.0, 1.0));
-  col += gold * pow(clamp(q.x, 0.0, 1.0), 3.2) * 0.34;
+  vec3 col = mix(bronze * 0.42, gold, clamp(f * 1.55, 0.0, 1.0));
+  col = mix(col, lit, clamp(length(r) * 0.46, 0.0, 1.0));
+  col += ice * pow(clamp(q.x, 0.0, 1.0), 3.6) * 0.16;
 
   // vignette the field into the page background
   float vig = smoothstep(1.35, 0.12, length(uv * vec2(0.82, 1.0)));
@@ -81,22 +82,22 @@ void main(){
 
   // pointer bloom
   float d = length(uv - uMouse * 0.55);
-  col += violet * smoothstep(0.62, 0.0, d) * 0.16;
+  col += lit * smoothstep(0.62, 0.0, d) * 0.13;
 
   // Tone-map so bright noise regions can never wash out the page.
   // Text sits directly on top of this field, so its luminance is capped
   // well below the body surface rather than left to the noise function.
-  col = col / (1.0 + col * 1.9);
-  col *= 0.62;
+  col = col / (1.0 + col * 2.6);
+  col *= 0.46;
 
   // stars only where the field is dim
   float sky = 1.0 - clamp(f * 1.4, 0.0, 1.0);
-  col += vec3(0.86, 0.90, 1.0) * stars(par, 26.0, uTime) * sky * 0.55;
-  col += vec3(0.80, 0.86, 1.0) * stars(par * 1.7 + 12.0, 44.0, uTime) * sky * 0.28;
+  col += vec3(1.0, 0.95, 0.80) * stars(par, 26.0, uTime) * sky * 0.50;
+  col += vec3(0.90, 0.93, 1.0) * stars(par * 1.7 + 12.0, 44.0, uTime) * sky * 0.24;
 
   // light theme: invert into a soft paper wash
   vec3 lightCol = 1.0 - col * 1.25;
-  lightCol = mix(vec3(0.965, 0.969, 0.988), lightCol, 0.30);
+  lightCol = mix(vec3(0.980, 0.968, 0.937), lightCol, 0.26);
   col = mix(col, lightCol, uLight);
 
   gl_FragColor = vec4(col, 1.0);

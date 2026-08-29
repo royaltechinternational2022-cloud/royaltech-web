@@ -81,24 +81,64 @@ window.RTRoya = (function () {
     })();
   }
 
-  /* ---------- remote model (optional) ---------- */
-  async function remote(text, history) {
+  /* ---------- remote model (optional) ----------
+     Talks to YOUR backend, never to Anthropic directly — an API key
+     in front-end JavaScript is readable by every visitor. Point
+     window.RT_AI.endpoint at a small server function that holds the
+     key and calls the Claude Messages API. A reference implementation
+     ships in this repo at api/roya.js.
+
+     The endpoint may answer either shape:
+       { "reply": "..." }         JSON
+       text/plain streamed body   progressive text
+
+     Any failure falls through to the local engine below, so the
+     assistant is never dead on the page.                            */
+  async function remote(text, history, onChunk) {
     const cfg = window.RT_AI;
     if (!cfg || !cfg.endpoint) return null;
+
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), cfg.timeoutMs || 20000);
+
     try {
       const res = await fetch(cfg.endpoint, {
         method: 'POST',
         headers: Object.assign({ 'Content-Type': 'application/json' }, cfg.headers || {}),
-        body: JSON.stringify({ message: text, history: history.slice(-8) })
+        body: JSON.stringify({
+          message: text,
+          history: history.slice(-8),
+          locale: (window.RTi18n && window.RTi18n.current) || 'en'
+        }),
+        signal: ctrl.signal
       });
       if (!res.ok) return null;
+
       const ct = res.headers.get('content-type') || '';
       if (ct.includes('application/json')) {
         const j = await res.json();
         return j.reply || j.text || j.content || null;
       }
-      return await res.text();
-    } catch (e) { return null; }
+
+      // stream plain text through as it arrives
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let out = '';
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          out += dec.decode(value, { stream: true });
+          if (onChunk) onChunk(out);
+        }
+        return out.trim() || null;
+      }
+      return (await res.text()).trim() || null;
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   /* ---------- surface factory ---------- */
@@ -160,11 +200,36 @@ window.RTRoya = (function () {
 
       const t = thinking();
       const entry = resolve(clean);
-      const live = /^q:/.test(clean) ? null : await remote(clean, history);
-      const wait = live ? 120 : 480 + Math.random() * 620;
 
+      // quick-action chips always use the local engine; free text tries the model
+      let streamEl = null;
+      const onChunk = partial => {
+        if (!streamEl) {
+          t.remove();
+          streamEl = bubble('msg--bot');
+          log.appendChild(streamEl);
+        }
+        streamEl.textContent = partial;
+        scroll();
+      };
+
+      const live = /^q:/.test(clean) ? null : await remote(clean, history, onChunk);
+
+      if (streamEl) {
+        // the stream already painted the answer; just finish it off
+        streamEl.innerHTML = esc(live || streamEl.textContent).replace(/\n/g, '<br>') +
+          '<div class="msg__meta"><i></i><span>ROYA · live model</span></div>';
+        history.push({ role: 'assistant', content: streamEl.textContent });
+        S.recv();
+        busy = false;
+        refreshQuick(entry);
+        scroll();
+        return;
+      }
+
+      const wait = live ? 120 : 480 + Math.random() * 620;
       setTimeout(() => {
-        t.remove();
+        if (t.isConnected) t.remove();
         reply(entry, live);
         busy = false;
         refreshQuick(entry);

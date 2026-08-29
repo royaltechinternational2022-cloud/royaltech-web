@@ -1,45 +1,47 @@
 /* ============================================================
    RoyalTech — Bilingual layer (English default, Norwegian overlay)
    Markup carries English. `no` holds the Norwegian override per key.
+   Dynamic sections translate via RT.no in data.js where provided.
    ============================================================ */
 window.RTi18n = (function () {
   'use strict';
 
   const no = {
-    'nav.cap':'Tjenester', 'nav.ai':'AI-studio', 'nav.work':'Arbeid', 'nav.platform':'Plattform',
-    'nav.engage':'Samarbeid', 'nav.search':'Søk', 'nav.cta':'Start et prosjekt',
+    'nav.cap':'Tjenester', 'nav.ai':'AI-studio', 'nav.work':'Arbeid', 'nav.presence':'Tilstedeværelse',
+    'nav.engage':'Slik jobber vi', 'nav.search':'Søk', 'nav.cta':'Start et prosjekt',
 
-    'hero.eyebrow':'Oslo · Norge — teknologi for den intelligente virksomheten',
-    'hero.sub':'RoyalTech er et norsk ingeniørstudio som bygger AI-plattformer, skyinfrastruktur, sikker programvare og digitale produkter — med bedriftskvalitet, levert i oppstartsfart.',
+    'hero.eyebrow':'Norge · Storbritannia · Sri Lanka',
+    'hero.sub':'Nettsider, skreddersydd programvare, SaaS-produkter, ERP, AI-motorer, sky, sikkerhet og vekst — tjue tjenester hos én ansvarlig partner, levert i tre land og tre tidssoner.',
     'hero.cta1':'Design din løsning', 'hero.cta2':'Spør ROYA om alt',
-    'hero.m1':'Systemer levert', 'hero.m2':'Oppetid', 'hero.m3':'Land betjent', 'hero.m4':'Kundevurdering',
+    'hero.m1':'Tjenester under ett tak', 'hero.m2':'Land, tre tidssoner',
+    'hero.m3':'Reelt bemannet støtte', 'hero.m4':'Servicespråk',
 
     'trust.label':'Betrodd av team som bygger kritisk infrastruktur, regulerte plattformer og markedsledende produkter',
 
-    'cap.title':'Tolv fagområder.<br>Én ansvarlig partner.',
-    'cap.sub':'De fleste leverandører selger deg en bit. Vi eier hele systemet — strategi, design, utvikling, sikkerhet og vakttelefonen klokken tre om natten. Velg et fagområde for å se hvordan vi leverer.',
+    'cap.title':'Tjue tjenester.<br>Én ansvarlig partner.',
+    'cap.sub':'De fleste leverandører selger deg en bit, og peker på noen andre når det ryker. Vi eier hele systemet — strategi, design, utvikling, vekst, sikkerhet og vakttelefonen klokken tre om natten. Velg en familie, deretter en tjeneste.',
 
     'ai.title':'AI-studioet.<br><span class="grad">Møt ROYA™.</span>',
-    'ai.sub':'Agentplattformen vår gjør dokumentene, dataene og arbeidsflytene dine om til en styrt AI-kollega. Prøv en live simulering under — så kobler vi den til de faktiske systemene dine.',
+    'ai.sub':'AI-motoren vår gjør dokumentene, dataene og arbeidsflytene dine om til en styrt digital kollega. Prøv en live simulering under — så kobler vi den til de faktiske systemene dine.',
 
     'arch.title':'Løsningsarkitekten',
-    'arch.sub':'Svar på fire spørsmål. Motoren vår setter sammen en leveranseplan — arkitektur, teamsammensetning, tidslinje og investeringsnivå — i sanntid. Ingen skjemaer, ingen venting.',
+    'arch.sub':'Svar på fire spørsmål. Motoren vår setter sammen en leveranseplan — arkitektur, teamsammensetning, tidslinje og første milepæl — i sanntid. Ingen skjemaer, ingen venting.',
 
     'work.title':'Bevis, ikke løfter.',
-    'work.sub':'Utvalgte oppdrag. Tallene er målt etter lansering mot en avtalt referanse.',
+    'work.sub':'Utvalgte oppdrag fra våre tre regioner. Tallene måles etter lansering mot en avtalt referanse.',
 
     'proc.title':'Slik løper et<br>RoyalTech-oppdrag.',
-    'proc.sub':'En åpen arbeidsrytme. Du vet alltid hva som bygges, hva det koster, og hva som skjer videre.',
+    'proc.sub':'En åpen arbeidsrytme. Du vet alltid hva som bygges, hva som skjer videre, og hvem du skal ringe.',
 
     'stack.title':'Ingeniørplattformen',
     'stack.sub':'Gjennomtenkte standardvalg som gjør leveransen rask og trygg. Hold musen over en node for å utforske laget.',
 
-    'glob.title':'Norske røtter.<br>Global rekkevidde.',
-    'glob.sub':'Leveransehuber og døgnkontinuerlig støtte på tre kontinenter, forankret i en ingeniørkjerne i Oslo.',
+    'glob.title':'Tre land.<br>Én leveransestandard.',
+    'glob.sub':'Oslo, London og Colombo opererer som ett team på én felles tavle, med reell døgnkontinuerlig dekning i tre tidssoner.',
 
     'voice.title':'Hva partnerne sier',
-    'eng.title':'Samarbeidsmodeller',
-    'eng.sub':'Tydelige kommersielle rammer. Åpne priser. Ingen innlåsing og ingen overraskende endringsordrer.',
+    'eng.title':'Slik jobber vi med deg',
+    'eng.sub':'Fire måter å samarbeide på. Velg formen som passer problemet — du kan bytte underveis når arbeidet endrer seg.',
     'ins.title':'Feltnotater', 'ins.sub':'Hva vi lærer, bygger og krangler om.',
     'faq.title':'Spørsmål, besvart',
 
@@ -62,6 +64,7 @@ window.RTi18n = (function () {
     });
     const label = document.getElementById('langLabel');
     if (label) label.textContent = lang === 'no' ? 'NO' : 'EN';
+    document.dispatchEvent(new CustomEvent('rt:lang', { detail: { lang } }));
   }
 
   return {

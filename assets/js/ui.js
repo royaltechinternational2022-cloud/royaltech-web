@@ -196,8 +196,10 @@ window.RTUI = (function () {
       const p = max > 0 ? y / max : 0;
       if (bar) bar.style.width = (p * 100) + '%';
       if (nav) {
+        const mega = $('#mega');
         nav.classList.toggle('stuck', y > 24);
-        nav.classList.toggle('hide', y > last && y > 460 && !$('#mega').classList.contains('on'));
+        // pages without a mega menu must not blow up here
+        nav.classList.toggle('hide', y > last && y > 460 && !(mega && mega.classList.contains('on')));
       }
       last = y;
       onScroll && onScroll(p, y);

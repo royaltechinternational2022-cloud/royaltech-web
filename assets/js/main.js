@@ -14,8 +14,8 @@
     const el = $('#boot'), bar = $('#bootBar'), pct = $('#bootPct'), log = $('#bootLog').firstElementChild;
     const lines = [
       'initialising royal core',
-      'establishing eu-north-1 link',
-      'loading capability graph',
+      'linking oslo · london · colombo',
+      'loading service graph',
       'warming roya inference',
       'verifying integrity',
       'ready'
@@ -63,17 +63,17 @@
     const state = { goal: null, size: null, urgency: null, risk: [] };
     let step = 0;
 
-    const BASE = { ai: 1350000, build: 1900000, modernise: 2400000, scale: 900000, secure: 750000, data: 1400000 };
-    const WEEKS = { ai: 8, build: 16, modernise: 24, scale: 8, secure: 6, data: 12 };
-    const SIZE = { startup: 0.62, scaleup: 0.85, mid: 1.15, ent: 1.6 };
-    const URG = { now: 1.35, quarter: 1.1, half: 1.0, strategic: 0.95 };
+    const WEEKS = { web: 7, ai: 8, saas: 14, erp: 20, digital: 12, build: 16, marketing: 6, secure: 6 };
+    const SIZE = { startup: 0.72, scaleup: 0.9, mid: 1.15, ent: 1.45 };
     const SQUAD = { startup: '3–4', scaleup: '4–5', mid: '5–7', ent: '7–10' };
-    const RISK_COST = { gdpr: .06, residency: .08, legacy: .14, uptime: .10, audit: .16, none: 0 };
     const RISK_STACK = {
-      gdpr: ['DPIA', 'Consent ledger'], residency: ['EU-only regions', 'Data residency policy'],
-      legacy: ['Anti-corruption layer', 'Contract tests'], uptime: ['Multi-AZ', 'Chaos drills'],
-      audit: ['Policy as Code', 'Audit evidence pipeline'], none: []
+      gdpr: ['DPIA', 'Consent ledger'], residency: ['In-region hosting', 'Residency policy'],
+      legacy: ['Anti-corruption layer', 'Contract tests'], uptime: ['Multi-region', 'Failover drills'],
+      audit: ['Policy as Code', 'Audit evidence pipeline'], multi: ['i18n framework', 'Translation workflow'],
+      none: []
     };
+    // where the work is most naturally led from, given the constraints
+    const BASE_HUB = { secure: 'London', marketing: 'London', erp: 'Colombo', saas: 'Colombo' };
 
     function renderStep() {
       const q = D.archQ[step];
@@ -98,24 +98,24 @@
       return q.multi ? state.risk.length > 0 : !!state[q.k];
     }
 
-    function nok(n) {
-      return new Intl.NumberFormat('nb-NO', { maximumFractionDigits: 0 }).format(Math.round(n / 10000) * 10000);
-    }
-
     function blueprint() {
       const m = D.archMap[state.goal];
-      const riskMul = 1 + state.risk.reduce((a, r) => a + (RISK_COST[r] || 0), 0);
-      const mid = BASE[state.goal] * SIZE[state.size] * URG[state.urgency] * riskMul;
-      const lo = mid * 0.82, hi = mid * 1.28;
 
       let weeks = Math.round(WEEKS[state.goal] * (SIZE[state.size] * 0.55 + 0.55));
-      if (state.urgency === 'now') weeks = Math.max(4, Math.round(weeks * 0.72));
+      if (state.urgency === 'now') weeks = Math.max(3, Math.round(weeks * 0.72));
       if (state.urgency === 'strategic') weeks = Math.round(weeks * 1.15);
 
       const extras = state.risk.flatMap(r => RISK_STACK[r] || []);
       const stack = [...new Set([...m.stack, ...extras])];
 
-      const feasible = !(state.urgency === 'now' && weeks > 10);
+      // residency and audit constraints keep delivery in-region
+      const inRegion = state.risk.includes('residency') || state.risk.includes('audit');
+      const lead = inRegion ? 'Oslo or London' : (BASE_HUB[state.goal] || 'Oslo');
+      const blend = inRegion
+        ? 'In-region team, Colombo support during overlap hours'
+        : 'Blended across Oslo, London and Colombo';
+
+      const tight = state.urgency === 'now' && weeks > 8;
 
       out.innerHTML = `
         <div class="blue">
@@ -123,22 +123,21 @@
           <h3>${m.name}</h3>
           <p class="blue__lead">${m.lead}</p>
           <div class="blue__rows">
-            <div class="blue__row"><span>Delivery window</span><b>${weeks} weeks to first release</b></div>
+            <div class="blue__row"><span>First release</span><b>~${weeks} weeks</b></div>
             <div class="blue__row"><span>Squad shape</span><b>${SQUAD[state.size]} specialists</b></div>
             <div class="blue__row"><span>Core roles</span><b>${m.team}</b></div>
-            <div class="blue__row"><span>Engagement</span><b>${state.size === 'ent' ? 'Fixed-scope programme' : 'Monthly squad'}</b></div>
+            <div class="blue__row"><span>Led from</span><b>${lead}</b></div>
+            <div class="blue__row"><span>Delivery model</span><b>${blend}</b></div>
             <div class="blue__row"><span>Constraints handled</span><b>${state.risk.filter(r => r !== 'none').length || 'Minimal'}</b></div>
           </div>
           <div class="blue__stack">${stack.map((s, i) => `<span style="animation-delay:${i * 34}ms">${s}</span>`).join('')}</div>
-          <div class="blue__price">
-            <small>Indicative investment · NOK excl. VAT</small>
-            <b>${nok(lo)} – ${nok(hi)}</b>
-            <em>Fixed after a 2-week discovery sprint (85 000 NOK, credited).</em>
+          <div class="blue__next">
+            <small>First milestone</small>
+            <b>${m.first}</b>
+            ${tight
+              ? '<em>Your timeline is tight for this scope. We would cut scope rather than add people — and we will say so on the first call.</em>'
+              : '<em>Scope is agreed in writing after a discovery sprint, before any build starts.</em>'}
           </div>
-          <p style="font-size:13.4px;color:var(--muted);margin-bottom:18px">
-            <b style="color:var(--text)">First milestone:</b> ${m.first}
-            ${feasible ? '' : '<br><span style="color:var(--gold)">Note: your timeline is tight for this scope. We would propose cutting scope rather than adding people — we will say so on the first call.</span>'}
-          </p>
           <a href="#contact" class="btn btn--primary btn--sm" id="archSend">Send this blueprint to an engineer &#8594;</a>
         </div>`;
 
@@ -188,12 +187,13 @@
     const wrap = $('#formSteps'), prog = $('#formProg'), next = $('#formNext'), back = $('#formBack');
     if (!wrap) return;
 
-    const data = { needs: [], name: '', company: '', email: '', budget: '', when: '', msg: '', blueprint: null };
+    const data = { needs: [], name: '', company: '', email: '', region: '', when: '', msg: '', blueprint: null };
     let step = 0;
 
-    const NEEDS = [['ai', 'AI & agents'], ['software', 'Software build'], ['cloud', 'Cloud & platform'],
-                   ['data', 'Data & analytics'], ['security', 'Security'], ['design', 'Design'],
-                   ['commerce', 'Commerce'], ['managed', 'Managed / SLA'], ['advisory', 'Advisory']];
+    const NEEDS = [['web', 'Website'], ['software', 'Custom software'], ['mobile', 'Mobile app'],
+                   ['saas', 'SaaS product'], ['ai', 'AI engine'], ['erp', 'ERP'],
+                   ['digital', 'Digitalisation'], ['marketing', 'Marketing'], ['commerce', 'E-commerce'],
+                   ['cloud', 'Cloud'], ['security', 'Security'], ['managed', 'Managed IT']];
 
     const STEPS = [
       () => `<span class="fstep__t">Step 1 · Scope</span><h3>What do you need?</h3>
@@ -203,12 +203,12 @@
         <div class="field" style="margin-top:20px"><label for="fMsg">Tell us the problem</label>
           <textarea id="fMsg" placeholder="What are you trying to achieve, and what is in the way?">${data.msg}</textarea></div>`,
 
-      () => `<span class="fstep__t">Step 2 · Shape</span><h3>Budget and timing</h3>
-        <div class="field"><label for="fBudget">Indicative budget (NOK)</label>
-          <select id="fBudget">
-            <option value="">Select a range</option>
-            ${['Under 250 000', '250 000 – 750 000', '750 000 – 2 million', '2 – 5 million', 'Over 5 million', 'Not yet defined']
-              .map(v => `<option${data.budget === v ? ' selected' : ''}>${v}</option>`).join('')}
+      () => `<span class="fstep__t">Step 2 · Shape</span><h3>Region and timing</h3>
+        <div class="field"><label for="fRegion">Where are you based?</label>
+          <select id="fRegion">
+            <option value="">Select a region</option>
+            ${['Norway', 'United Kingdom', 'Sri Lanka', 'Elsewhere in Europe', 'Rest of world']
+              .map(v => `<option${data.region === v ? ' selected' : ''}>${v}</option>`).join('')}
           </select></div>
         <div class="field"><label for="fWhen">When should it be live?</label>
           <select id="fWhen">
@@ -234,7 +234,7 @@
 
     function collect() {
       const m = $('#fMsg'); if (m) data.msg = m.value;
-      const b = $('#fBudget'); if (b) data.budget = b.value;
+      const b = $('#fRegion'); if (b) data.region = b.value;
       const w = $('#fWhen'); if (w) data.when = w.value;
       const n = $('#fName'); if (n) data.name = n.value.trim();
       const c = $('#fCompany'); if (c) data.company = c.value.trim();
@@ -257,7 +257,7 @@
       const summary = [
         ['Name', data.name], ['Company', data.company || '—'], ['Email', data.email],
         ['Needs', data.needs.length ? data.needs.join(', ') : '—'],
-        ['Budget', data.budget || '—'], ['Timeline', data.when || '—']
+        ['Region', data.region || '—'], ['Timeline', data.when || '—']
       ];
       if (data.blueprint) summary.push(['Blueprint', data.blueprint.name]);
 
@@ -274,7 +274,7 @@
 
       const body = encodeURIComponent(
         `Name: ${data.name}\nCompany: ${data.company}\nEmail: ${data.email}\n` +
-        `Needs: ${data.needs.join(', ')}\nBudget: ${data.budget}\nTimeline: ${data.when}\n` +
+        `Needs: ${data.needs.join(', ')}\nRegion: ${data.region}\nTimeline: ${data.when}\n` +
         (data.blueprint ? `Blueprint: ${data.blueprint.name}\n` : '') +
         `\n${data.msg}`);
 
@@ -314,7 +314,7 @@
     // called by the architect
     window.RTPrefill = function (state, model) {
       data.blueprint = model;
-      const map = { ai: 'ai', build: 'software', modernise: 'software', scale: 'cloud', secure: 'security', data: 'data' };
+      const map = { web: 'web', ai: 'ai', saas: 'saas', erp: 'erp', digital: 'digital', build: 'software', marketing: 'marketing', secure: 'security' };
       const need = map[state.goal];
       if (need && !data.needs.includes(need)) data.needs.push(need);
       const whenMap = { now: 'As soon as possible', quarter: 'Within this quarter', half: 'Within 6 months', strategic: 'Exploring options' };
@@ -389,15 +389,51 @@
   }
 
   /* ============ HERO HUD ============ */
+  /* Real local time in each delivery hub, and which of them is
+     currently inside working hours. Nothing here is invented. */
   function hud() {
-    const latEl = $('#hudLat'), spark = $('#hudSpark');
-    if (!latEl) return;
-    const pts = Array.from({ length: 24 }, () => 8 + Math.random() * 12);
-    setInterval(() => {
-      pts.push(8 + Math.random() * 12); pts.shift();
-      latEl.textContent = Math.round(18 + Math.random() * 14) + ' ms';
-      spark.setAttribute('points', pts.map((v, i) => `${i * (120 / (pts.length - 1))},${28 - v}`).join(' '));
-    }, 1400);
+    const spark = $('#hudSpark');
+    const zones = [
+      ['tzOslo', 'Europe/Oslo'],
+      ['tzLondon', 'Europe/London'],
+      ['tzColombo', 'Asia/Colombo']
+    ];
+
+    function hourIn(tz) {
+      try {
+        return parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).format(new Date()), 10);
+      } catch (e) { return null; }
+    }
+
+    function tick() {
+      let open = 0;
+      zones.forEach(([id, tz]) => {
+        const el = $('#' + id); if (!el) return;
+        try {
+          el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+        } catch (e) { el.textContent = '--:--'; }
+        const h = hourIn(tz);
+        const working = h !== null && h >= 8 && h < 18;
+        el.classList.toggle('ok', working);
+        if (working) open++;
+      });
+      const cover = $('#tzCover');
+      if (cover) cover.textContent = open > 0 ? open + ' HUB' + (open > 1 ? 'S' : '') + ' IN HOURS' : 'ON-CALL COVER';
+    }
+
+    // the sparkline traces the page's own frame timing
+    const pts = new Array(24).fill(14);
+    let last = performance.now();
+    function frame(now) {
+      const dt = now - last; last = now;
+      pts.push(Math.max(2, Math.min(26, 28 - dt)));
+      pts.shift();
+      if (spark) spark.setAttribute('points', pts.map((v, i) => (i * (120 / (pts.length - 1))) + ',' + (28 - v)).join(' '));
+      setTimeout(() => requestAnimationFrame(frame), 260);
+    }
+    tick();
+    setInterval(tick, 20000);
+    if (!U.reduced) requestAnimationFrame(frame);
   }
 
   /* ============ COMMAND PALETTE INDEX ============ */
@@ -450,16 +486,14 @@
     U.palette(paletteIndex(cap), q => { window.RTAsk && window.RTAsk(q); });
 
     // language
+    let savedLang = null;
+    try { savedLang = localStorage.getItem('rt-lang'); } catch (e) {}
+    if (savedLang === 'no') window.RTi18n.apply('no');
     $('#langBtn').addEventListener('click', () => {
       const l = window.RTi18n.toggle();
+      try { localStorage.setItem('rt-lang', l); } catch (e) {}
       U.Sound.click();
       U.toast(l === 'no' ? 'Språk: Norsk' : 'Language: English', 1800);
-    });
-    let saved = null;
-    try { saved = localStorage.getItem('rt-lang'); } catch (e) {}
-    if (saved === 'no') window.RTi18n.apply('no');
-    $('#langBtn').addEventListener('click', () => {
-      try { localStorage.setItem('rt-lang', window.RTi18n.current); } catch (e) {}
     });
 
     // sound
@@ -478,6 +512,13 @@
     });
 
     boot();
+
+    // failsafe: nothing may leave the document scroll-locked
+    setTimeout(() => {
+      document.documentElement.classList.remove('is-locked');
+      const b = $('#boot');
+      if (b) b.classList.add('done');
+    }, 6000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

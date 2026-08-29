@@ -1,0 +1,26 @@
+{
+  "name": "royaltech-web",
+  "version": "1.0.0",
+  "description": "RoyalTech — flagship marketing site for royaltech.no",
+  "scripts": {
+    "build": "node build.mjs",
+    "pages": "node build/pages.mjs",
+    "start": "npx serve -l 4321 ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/royaltechinternational2022-cloud/royaltech-web.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/royaltechinternational2022-cloud/royaltech-web/issues"
+  },
+  "homepage": "https://github.com/royaltechinternational2022-cloud/royaltech-web#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.72.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "sharp": "^0.34.2"
+  }
+}
