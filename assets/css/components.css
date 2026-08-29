@@ -261,3 +261,74 @@ html[data-theme="light"] .boot__crest img{
      more contrast rather than a filter that would grey the gilding */
   filter:drop-shadow(0 1px 2px rgba(60,45,10,.35))
 }
+
+/* ============================================================
+   Language menu
+   ============================================================ */
+.langwrap{position:relative}
+.langmenu{
+  position:absolute;top:calc(100% + 10px);right:0;min-width:172px;z-index:60;
+  background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(24px);
+  border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);
+  padding:6px;animation:pop .3s var(--e);
+}
+.langmenu button{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
+  padding:10px 12px;border-radius:9px;font-size:14px;color:var(--muted);
+  transition:background .25s,color .25s;text-align:left;
+}
+.langmenu button:hover{background:var(--glass-2);color:var(--text)}
+.langmenu button em{font-style:normal;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--dim)}
+.langmenu button.on{color:var(--au-lit)}
+.langmenu button.on em{color:var(--au)}
+
+/* Latin display faces have no Tamil or Sinhala glyphs, so those
+   languages take a face that does — for headings as well as body. */
+html[data-lang="ta"]{--f-display:'Noto Sans Tamil','Nirmala UI',sans-serif;--f-body:'Noto Sans Tamil','Nirmala UI',sans-serif}
+html[data-lang="si"]{--f-display:'Noto Sans Sinhala','Iskoola Pota',sans-serif;--f-body:'Noto Sans Sinhala','Iskoola Pota',sans-serif}
+html[data-lang="ta"] .hero__title,html[data-lang="si"] .hero__title{font-size:clamp(30px,5.6vw,72px);line-height:1.18;letter-spacing:0}
+html[data-lang="ta"] .shead__title,html[data-lang="si"] .shead__title,
+html[data-lang="ta"] .contact__title,html[data-lang="si"] .contact__title{line-height:1.3;letter-spacing:0}
+html[data-lang="ta"] .hero__title .line,html[data-lang="si"] .hero__title .line{padding-bottom:.14em}
+
+/* ============================================================
+   Contact people
+   ============================================================ */
+.contact__people{display:grid;gap:10px;margin-bottom:26px}
+.person{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);
+  transition:transform .5s var(--e),border-color .4s,box-shadow .5s var(--e);
+}
+.person:hover{transform:translateY(-3px);border-color:var(--au);box-shadow:var(--glow)}
+.person__mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--grad-2);color:#0B0902;font-family:var(--f-display);font-weight:600;font-size:17px;
+}
+.person__role{display:block;font-family:var(--f-mono);font-size:9.4px;letter-spacing:.16em;text-transform:uppercase;color:var(--au);margin-bottom:4px}
+.person a{display:block;font-size:15.5px;font-weight:500;color:var(--text);transition:color .3s;word-break:break-word}
+.person a:hover{color:var(--au-lit)}
+.person p{font-size:12.4px;color:var(--dim);margin-top:5px;line-height:1.5}
+
+.foot__cols--4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.foot__cols--4{grid-template-columns:repeat(2,1fr)}}
+
+/* ------------------------------------------------------------
+   Small screens: the tool row has to fit beside the wordmark,
+   so the least-used controls step aside before anything clips.
+   ------------------------------------------------------------ */
+@media(max-width:640px){
+  .nav__wrap{gap:10px;padding-inline:18px}
+  #soundBtn{display:none}
+  .brand__text{font-size:19px}
+  .brand__crest{width:26px}
+  .chip--icon{width:34px;height:34px}
+  .chip--k{height:34px;padding:0 11px}
+  .burger{width:34px;height:34px}
+  .burger i{left:9px;width:16px}
+  .burger i:nth-child(1){top:13px}
+  .burger i:nth-child(2){top:19px}
+}
+@media(max-width:400px){
+  .chip--k{display:none}
+}

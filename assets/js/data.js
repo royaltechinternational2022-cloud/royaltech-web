@@ -249,11 +249,11 @@ window.RT = (function () {
 
   /* ---------------- PRESENCE ---------------- */
   const hubs = [
-    { n:'Oslo',    country:'Norway',         c:'Headquarters · engineering & delivery', lat:59.91, lng:10.75, main:true,
+    { n:'Oslo',    country:'Norway',         c:'Headquarters · engineering & delivery', lat:59.91, lng:10.75, main:true, tz:'Europe/Oslo', langs:'Norwegian · English',
       note:'Our home base and the centre of Nordic delivery. Norwegian-language service, public-sector literate, WCAG 2.2 AA as standard.' },
-    { n:'London',  country:'United Kingdom', c:'Client services & consulting',          lat:51.51, lng:-0.13,
+    { n:'London',  country:'United Kingdom', c:'Client services & consulting',          lat:51.51, lng:-0.13, tz:'Europe/London', langs:'English',
       note:'UK client engagement, consulting and compliance work — UK GDPR, NIS2 and sector regulation.' },
-    { n:'Colombo', country:'Sri Lanka',      c:'Engineering & 24/7 delivery centre',    lat:6.93,  lng:79.86,
+    { n:'Colombo', country:'Sri Lanka',      c:'Engineering & 24/7 delivery centre',    lat:6.93,  lng:79.86, tz:'Asia/Colombo', langs:'English · Tamil · Sinhala',
       note:'Our largest engineering centre and the backbone of round-the-clock support, with English, Sinhala and Tamil service.' }
   ];
 
@@ -286,15 +286,15 @@ window.RT = (function () {
 
   /* ---------------- FAQ ---------------- */
   const faq = [
-    ['Where are you based, and where do you deliver?','We operate across three countries: Norway (Oslo — headquarters and Nordic delivery), the United Kingdom (London — client services and consulting) and Sri Lanka (Colombo — our largest engineering centre and 24/7 support hub). Most engagements are delivered by a blended team across these locations, which is how we cover round-the-clock support without compromising on seniority.'],
-    ['How quickly can you start?','Signal calls are usually available within two working days. A discovery sprint can begin within one to two weeks, and a full squad typically mobilises within three to four weeks depending on the specialisms required.'],
-    ['Who owns the code and the intellectual property?','You do — completely, from the first commit. Work happens in your repositories where possible, and every engagement includes a documented exit plan so you are never dependent on us to keep operating.'],
-    ['Do you work alongside our existing in-house team?','That is our preferred mode. We embed alongside your engineers, pair on the work and deliberately transfer knowledge. A good outcome is your team being able to extend the system without calling us.'],
-    ['Where is our data processed and stored?','By default in the region you require — EU/Norwegian regions for Nordic clients, UK regions for UK clients — with residency enforced at the infrastructure layer rather than by policy alone. For AI workloads we use regional inference with zero-retention routing, and on-premise options exist for the most sensitive data.'],
-    ['How do you handle language and localisation?','We deliver in English and Norwegian as standard, with Sinhala and Tamil available through our Colombo team. Multilingual products are built with proper internationalisation from the start rather than retrofitted translation.'],
-    ['Can you take over a project someone else started?','Frequently. We begin with a short technical assessment covering code quality, security, architecture and operating cost, then give you a written recommendation — including the honest option of a rewrite when that is genuinely the cheaper path.'],
-    ['What happens if a milestone slips?','If we miss a milestone we agreed and the cause is on our side, you do not pay for that sprint. It is written into the contract rather than offered afterwards as goodwill.'],
-    ['Do you support public sector and regulated industries?','Yes. We work to Norwegian public-sector expectations (Datatilsynet, DFØ, WCAG 2.2 AA as a legal requirement), UK public and healthcare standards, and financial regulation including DORA and NIS2.']
+    ['Where are you based, and where do you deliver?','We work across three countries: Norway (Oslo — headquarters and Nordic delivery), the United Kingdom (London — client services and consulting) and Sri Lanka (Colombo — our largest engineering centre and 24/7 support hub). Most engagements run on a blended team across all three, which is how we cover round-the-clock support without dropping seniority. We deliver in English, Norwegian, Tamil and Sinhala.'],
+    ['Who owns the code and the intellectual property?','You do — completely, from the first commit. Work happens in your repositories wherever possible, and every engagement includes a documented exit plan, so you are never dependent on us in order to keep operating.'],
+    ['Where is our data processed and stored?','In the region you require. EU and Norwegian regions for Nordic clients, UK regions for UK clients, with residency enforced at the infrastructure layer rather than by policy alone. AI workloads use regional inference with zero-retention routing, and on-premise options exist for the most sensitive data.'],
+    ['What happens if a milestone slips?','If we miss a milestone we agreed and the cause is on our side, you do not pay for that sprint. It is written into the contract rather than offered afterwards as goodwill.']
+  ];
+
+  const contacts = [
+    { name:'Vishaal', role:'Founder — direct line', email:'vishaal@royaltech.no', note:'For new projects, partnerships and anything commercially sensitive.' },
+    { name:'The team', role:'General enquiries', email:'info@royaltech.no', note:'Support, careers, press and everything else. Answered within one working day.' }
   ];
 
   const logos = ['Nordisk Forsikring','Meridian Freight','Ceylon Tea Exports','TerraVolt Grid','Boreal Living','Thames Care Trust','Fjordbank','Arctic Robotics','Lanka Logistics','Nordkraft Energi'];
@@ -434,7 +434,7 @@ window.RT = (function () {
 
     { id:'contact', k:['contact','call','meeting','talk','email','reach','speak','book','demo','get started','start','quote','proposal'],
       t:'The fastest route in:',
-      l:['Email <b>info@royaltech.no</b> — answered within one working day','Use the brief below and you get a named engineer, not a queue','NDA signed before the first call if you need it','The first call is 45 minutes with a senior engineer, free'],
+      l:['<b>vishaal@royaltech.no</b> — Vishaal, founder, for new projects and partnerships','<b>info@royaltech.no</b> — everything else, answered within one working day','Use the brief below and you get a named engineer, not a queue','An NDA can be signed before the first call if you need one','The first call is 45 minutes with a senior engineer, free'],
       f:'Tell me roughly what you are building and I can pre-fill the brief for you.',
       a:[['Open the brief','#contact'],['Design my solution','#architect']] },
 
@@ -488,5 +488,5 @@ window.RT = (function () {
     a:[['What do you do?','q:services'],['Can you build a website?','q:web'],['Tell me about AI','q:ai']]
   };
 
-  return { caps, work, proc, nodes, hubs, voices, plans, posts, faq, logos, archQ, archMap, brain, fallback, greet, ic };
+  return { caps, work, proc, nodes, hubs, voices, plans, posts, faq, logos, contacts, archQ, archMap, brain, fallback, greet, ic };
 })();

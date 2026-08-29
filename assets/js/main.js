@@ -30,7 +30,7 @@
       document.documentElement.classList.remove('is-locked');
       U.split();
       $$('[data-split]').forEach((s, k) => setTimeout(() => s.classList.add('in'), 60 + k * 90));
-      $$('.hero .reveal').forEach(r => r.classList.add('in'));
+      $$('.hero .reveal, .hero__panel').forEach(r => r.classList.add('in'));
       return;
     }
 
@@ -48,7 +48,7 @@
           document.documentElement.classList.remove('is-locked');
           U.split();
           $$('[data-split]').forEach((s, k) => setTimeout(() => s.classList.add('in'), 120 + k * 130));
-          $$('.hero .reveal').forEach(r => r.classList.add('in'));
+          $$('.hero .reveal, .hero__panel').forEach(r => r.classList.add('in'));
         }, 260);
       }
     }, 78);
@@ -388,52 +388,161 @@
     }, 42000);
   }
 
-  /* ============ HERO HUD ============ */
-  /* Real local time in each delivery hub, and which of them is
-     currently inside working hours. Nothing here is invented. */
-  function hud() {
-    const spark = $('#hudSpark');
-    const zones = [
-      ['tzOslo', 'Europe/Oslo'],
-      ['tzLondon', 'Europe/London'],
-      ['tzColombo', 'Asia/Colombo']
-    ];
+  /* ============ HERO PANEL: MEDALLION + HUB CLOCKS ============ */
+  /* Every value here is real: local time comes from Intl, and the
+     dial position comes from that time. Nothing is decorative-random. */
+  function heroPanel() {
+    const wrap = $('#clocks'), med = $('#medallion'), inner = $('#medallionInner');
+    if (!wrap || !med) return;
 
-    function hourIn(tz) {
+    const hubs = D.hubs;
+    let active = -1, tiltX = 0, tiltY = 0;
+
+    /* One writer for the medallion transform. The flip contributes 180
+       degrees of Y rotation; the pointer contributes a small tilt. */
+    function paintTransform() {
+      const flip = active >= 0 ? 180 : 0;
+      inner.style.transform =
+        'rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + (tiltY + flip).toFixed(2) + 'deg)';
+    }
+
+    wrap.innerHTML = hubs.map((h, i) => `
+      <button class="clock" data-i="${i}" data-cursor="${h.n}"
+              aria-pressed="false" aria-label="Local time in ${h.n}, ${h.country}">
+        <span class="clock__dot" aria-hidden="true"></span>
+        <span class="clock__city">${h.n}</span>
+        <span class="clock__time" data-time="${i}">--:--</span>
+      </button>`).join('');
+
+    function partsFor(tz) {
       try {
-        return parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).format(new Date()), 10);
-      } catch (e) { return null; }
+        const f = new Intl.DateTimeFormat('en-GB', {
+          timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false, weekday: 'short'
+        }).formatToParts(new Date());
+        const get = t => (f.find(p => p.type === t) || {}).value;
+        const hour = parseInt(get('hour'), 10);
+        const minute = parseInt(get('minute'), 10);
+        return { hour, minute, day: get('weekday'), text: get('hour') + ':' + get('minute') };
+      } catch (e) {
+        return null;
+      }
     }
 
-    function tick() {
-      let open = 0;
-      zones.forEach(([id, tz]) => {
-        const el = $('#' + id); if (!el) return;
-        try {
-          el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-        } catch (e) { el.textContent = '--:--'; }
-        const h = hourIn(tz);
-        const working = h !== null && h >= 8 && h < 18;
-        el.classList.toggle('ok', working);
-        if (working) open++;
+    // 08:00-18:00 Monday to Friday is "in hours"; outside that we are on call
+    function isOpen(p) {
+      if (!p) return false;
+      const weekday = !/^(Sat|Sun)/.test(p.day);
+      return weekday && p.hour >= 8 && p.hour < 18;
+    }
+
+    function tickClocks() {
+      hubs.forEach((h, i) => {
+        const p = partsFor(h.tz);
+        const el = wrap.querySelector('[data-time="' + i + '"]');
+        if (el) el.textContent = p ? p.text : '--:--';
+        const btn = wrap.children[i];
+        if (btn) btn.classList.toggle('open', isOpen(p));
       });
-      const cover = $('#tzCover');
-      if (cover) cover.textContent = open > 0 ? open + ' HUB' + (open > 1 ? 'S' : '') + ' IN HOURS' : 'ON-CALL COVER';
+      if (active >= 0) paintDial(active);
     }
 
-    // the sparkline traces the page's own frame timing
-    const pts = new Array(24).fill(14);
-    let last = performance.now();
-    function frame(now) {
-      const dt = now - last; last = now;
-      pts.push(Math.max(2, Math.min(26, 28 - dt)));
-      pts.shift();
-      if (spark) spark.setAttribute('points', pts.map((v, i) => (i * (120 / (pts.length - 1))) + ',' + (28 - v)).join(' '));
-      setTimeout(() => requestAnimationFrame(frame), 260);
+    /* The sun/moon rides a semicircle: 06:00 at the left horizon,
+       12:00 at the top, 18:00 at the right. Outside daylight it
+       becomes a moon and the sky behind it goes cold. */
+    function paintDial(i) {
+      const h = hubs[i];
+      const p = partsFor(h.tz);
+      if (!p) return;
+
+      const time = $('#dialTime'), city = $('#dialCity'),
+            state = $('#dialState'), langs = $('#dialLangs'),
+            body = $('#dialBody'), arc = $('#dialArc'), face = $('#medallionFace');
+
+      const decimal = p.hour + p.minute / 60;
+      const day = decimal >= 6 && decimal <= 18;
+      // progress along the arc, clamped so night parks it at the horizon
+      const t = U.clamp((decimal - 6) / 12, 0, 1);
+      const angle = Math.PI * (1 - t);          // pi -> 0 across the arc
+      const cx = 100 - Math.cos(angle) * 82;
+      const cy = 102 - Math.sin(angle) * 82;
+
+      body.setAttribute('cx', cx.toFixed(1));
+      body.setAttribute('cy', cy.toFixed(1));
+      body.setAttribute('r', day ? 8 : 6.5);
+      body.classList.toggle('night', !day);
+      arc.style.strokeDashoffset = String(258 - 258 * (day ? t : (decimal < 6 ? 0 : 1)));
+
+      // sky tint tracks the hour: dawn gold, midday bright, dusk amber, night cold
+      let sky;
+      if (decimal < 5.5 || decimal >= 20) sky = 'rgba(120,140,175,.20)';
+      else if (decimal < 8)  sky = 'rgba(226,160,86,.26)';
+      else if (decimal < 17) sky = 'rgba(242,220,150,.26)';
+      else if (decimal < 20) sky = 'rgba(214,132,72,.26)';
+      face.style.setProperty('--sky-top', sky);
+
+      time.textContent = p.text;
+      city.textContent = h.n + ', ' + h.country;
+      const open = isOpen(p);
+      state.textContent = open ? 'In hours · ' + p.day : (day ? 'Outside hours · on call' : 'Night · on call');
+      langs.textContent = h.langs;
     }
-    tick();
-    setInterval(tick, 20000);
-    if (!U.reduced) requestAnimationFrame(frame);
+
+    function select(i) {
+      if (active === i) {           // clicking the active hub flips back
+        active = -1;
+        med.classList.remove('flipped');
+        paintTransform();
+        $$('.clock', wrap).forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+        return;
+      }
+      active = i;
+      paintDial(i);
+      med.classList.add('flipped');
+      paintTransform();
+      $$('.clock', wrap).forEach((b, k) => {
+        b.classList.toggle('on', k === i);
+        b.setAttribute('aria-pressed', String(k === i));
+      });
+      U.Sound.click();
+
+      // swing the globe round to the selected hub if it is on screen
+      if (window.RTGlobe) window.RTGlobe.focus(i);
+    }
+
+    wrap.addEventListener('click', e => {
+      const b = e.target.closest('.clock');
+      if (b) select(parseInt(b.dataset.i, 10));
+    });
+
+    // pointer parallax, composed together with the flip
+    if (!U.coarse && !U.reduced) {
+      med.addEventListener('mousemove', e => {
+        const r = med.getBoundingClientRect();
+        tiltX = -((e.clientY - r.top) / r.height - 0.5) * 13;
+        tiltY = ((e.clientX - r.left) / r.width - 0.5) * 13;
+        paintTransform();
+      });
+      med.addEventListener('mouseleave', () => { tiltX = 0; tiltY = 0; paintTransform(); });
+    }
+
+    paintTransform();
+    tickClocks();
+    setInterval(tickClocks, 15000);
+  }
+
+  /* ============ CONTACT PEOPLE ============ */
+  function people() {
+    const el = $('#contactPeople');
+    if (!el) return;
+    el.innerHTML = D.contacts.map(c => `
+      <div class="person">
+        <span class="person__mark" aria-hidden="true">${c.name.charAt(0)}</span>
+        <div>
+          <span class="person__role">${c.role}</span>
+          <a href="mailto:${c.email}">${c.email}</a>
+          <p>${c.note}</p>
+        </div>
+      </div>`).join('');
   }
 
   /* ============ COMMAND PALETTE INDEX ============ */
@@ -476,7 +585,7 @@
     S.marquee();
     const cap = S.capabilities();
     S.work(); S.process(); S.orbit(); S.globe(); S.voices(); S.plans(); S.posts(); S.faq();
-    architect(); brief(); assistants(); hud();
+    architect(); brief(); assistants(); heroPanel(); people();
 
     // ui kernel
     U.cursor(); U.magnetic(); U.nav(); U.anchors(); U.spy(); U.ambience(GL);
@@ -486,15 +595,36 @@
     U.palette(paletteIndex(cap), q => { window.RTAsk && window.RTAsk(q); });
 
     // language
+    const langBtn = $('#langBtn'), langMenu = $('#langMenu');
     let savedLang = null;
     try { savedLang = localStorage.getItem('rt-lang'); } catch (e) {}
-    if (savedLang === 'no') window.RTi18n.apply('no');
-    $('#langBtn').addEventListener('click', () => {
-      const l = window.RTi18n.toggle();
-      try { localStorage.setItem('rt-lang', l); } catch (e) {}
-      U.Sound.click();
-      U.toast(l === 'no' ? 'Språk: Norsk' : 'Language: English', 1800);
+    if (savedLang && window.RTi18n.LANGS.some(l => l.code === savedLang)) window.RTi18n.apply(savedLang);
+
+    function closeLang() {
+      langMenu.hidden = true;
+      langBtn.setAttribute('aria-expanded', 'false');
+    }
+    langBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = langMenu.hidden;
+      langMenu.hidden = !open;
+      langBtn.setAttribute('aria-expanded', String(open));
+      U.Sound.tick();
     });
+    langMenu.addEventListener('click', e => {
+      const b = e.target.closest('[data-lang-opt]'); if (!b) return;
+      const code = b.dataset.langOpt;
+      window.RTi18n.apply(code);
+      try { localStorage.setItem('rt-lang', code); } catch (err) {}
+      closeLang();
+      U.Sound.click();
+      const named = window.RTi18n.LANGS.find(l => l.code === code);
+      U.toast(named ? named.name : code, 1700);
+    });
+    document.addEventListener('click', e => {
+      if (!langMenu.hidden && !e.target.closest('.langwrap')) closeLang();
+    });
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeLang(); });
 
     // sound
     $('#soundBtn').addEventListener('click', e => {

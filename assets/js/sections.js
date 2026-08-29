@@ -68,7 +68,7 @@ window.RTSections = (function () {
           </div>
           <div class="capd__kpis">${c.kpis.map(k => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
           <div class="capd__chips">${c.stack.map(s => `<span>${s}</span>`).join('')}</div>
-          <a href="#contact" class="btn btn--primary btn--sm">Discuss ${c.name.split(' ')[0].toLowerCase()} &#8594;</a>
+          <a href="#contact" class="btn btn--primary btn--sm">Talk to us about this &#8594;</a>
         </div>`;
     }
 
@@ -220,6 +220,7 @@ window.RTSections = (function () {
        </div>`).join('');
 
     let W = 0, H = 0, R = 0, cx = 0, cy = 0, rot = 0, hover = -1;
+    let targetRot = null, focusIdx = -1, focusUntil = 0;
     const dpr = () => Math.min(devicePixelRatio || 1, 2);
 
     function size() {
@@ -291,7 +292,15 @@ window.RTSections = (function () {
     let raf, t0 = performance.now();
     function draw(now) {
       const dt = (now - t0) / 1000; t0 = now;
-      if (!U.reduced) rot += dt * 5.5;
+      if (targetRot !== null) {
+        // shortest way round to the requested longitude
+        let delta = ((targetRot - rot + 540) % 360) - 180;
+        rot += delta * Math.min(1, dt * 2.6);
+        if (Math.abs(delta) < 0.4) { rot = targetRot; targetRot = null; }
+      } else if (!U.reduced) {
+        rot += dt * 5.5;
+      }
+      if (focusUntil && now > focusUntil) { focusIdx = -1; focusUntil = 0; }
       ctx.clearRect(0, 0, W, H);
 
       const line = css('--line-2') || 'rgba(255,255,255,.16)';
@@ -342,7 +351,7 @@ window.RTSections = (function () {
         const p = project(h.lat, h.lng);
         if (!p.vis) return;
         const depth = 0.45 + 0.55 * (p.z / R);
-        const active = hover === i;
+        const active = hover === i || focusIdx === i;
         ctx.save();
         ctx.globalAlpha = depth;
         ctx.fillStyle = h.main ? css('--au-lit') : royal;
@@ -381,6 +390,19 @@ window.RTSections = (function () {
       });
     }, { threshold: 0.05 });
     io.observe(c);
+
+    /* Bring a hub to the front of the globe. Called when someone
+       picks that office in the hero clock panel. */
+    window.RTGlobe = {
+      focus(i) {
+        const h = D.hubs[i];
+        if (!h) return;
+        targetRot = ((90 - h.lng) % 360 + 360) % 360;
+        focusIdx = i;
+        focusUntil = performance.now() + 6000;
+        if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(draw); }
+      }
+    };
   }
 
   /* ============ VOICES ============ */
