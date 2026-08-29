@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoyalTech — Engineering the Intelligent Enterprise</title>
+<meta name="description" content="RoyalTech is a Norwegian technology partner building AI systems, cloud platforms, secure software and digital products for ambitious enterprises. Oslo · Europe · Global.">
+<meta name="theme-color" content="#04060C">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://royaltech.no/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoyalTech">
+<meta property="og:title" content="RoyalTech — Engineering the Intelligent Enterprise">
+<meta property="og:description" content="AI systems, cloud platforms, secure software and digital products. Built in Norway. Deployed globally.">
+<meta property="og:url" content="https://royaltech.no/">
+<meta property="og:image" content="https://royaltech.no/assets/img/og.png">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"RoyalTech","url":"https://royaltech.no/","description":"Norwegian technology partner for AI, cloud, software engineering, security and digital products.","email":"info@royaltech.no","address":{"@type":"PostalAddress","addressLocality":"Oslo","addressCountry":"NO"},"areaServed":["NO","EU","Global"],"knowsLanguage":["en","nb"]}
+</script>
+</head>
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <div class="boot__crest">
+      <svg viewBox="0 0 100 100" class="crest" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F0C46A"/><stop offset=".5" stop-color="#6E5BFF"/><stop offset="1" stop-color="#22E5D6"/>
+          </linearGradient>
+        </defs>
+        <path class="crest__p" d="M18 68 L18 36 L34 50 L50 26 L66 50 L82 36 L82 68 Z" fill="none" stroke="url(#cg)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path class="crest__p" d="M18 76 L82 76" fill="none" stroke="url(#cg)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="boot__log" id="bootLog"><span></span></div>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <div class="boot__pct" id="bootPct">0%</div>
+  </div>
+</div>
+
+<!-- ================= AMBIENT LAYERS ================= -->
+<canvas id="gl" class="fx-gl" aria-hidden="true"></canvas>
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="fx-spot" id="spot" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i><span class="cursor__label"></span></div>
+<div class="scrollbar" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__wrap">
+    <a class="brand" href="#home" data-cursor="Home">
+      <span class="brand__mark">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 68 L18 36 L34 50 L50 26 L66 50 L82 36 L82 68 Z M18 76 L82 76" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand__text">Royal<b>Tech</b><i>.no</i></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#capabilities" class="nlink" data-mega="capabilities"><span data-i18n="nav.cap">Capabilities</span><i class="nlink__chev"></i></a>
+      <a href="#ai" class="nlink"><span data-i18n="nav.ai">AI Studio</span></a>
+      <a href="#work" class="nlink"><span data-i18n="nav.work">Work</span></a>
+      <a href="#platform" class="nlink"><span data-i18n="nav.platform">Platform</span></a>
+      <a href="#engage" class="nlink"><span data-i18n="nav.engage">Engage</span></a>
+    </nav>
+
+    <div class="nav__tools">
+      <button class="chip chip--k" id="openPalette" data-cursor="Search" aria-label="Open command palette">
+        <svg viewBox="0 0 24 24" class="i"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span data-i18n="nav.search">Search</span><kbd>&#8984;K</kbd>
+      </button>
+      <button class="chip chip--icon" id="langBtn" aria-label="Switch language"><span id="langLabel">EN</span></button>
+      <button class="chip chip--icon" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" class="i i--sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg viewBox="0 0 24 24" class="i i--moon"><path d="M21 13.2A8.6 8.6 0 1 1 10.8 3a7 7 0 0 0 10.2 10.2z"/></svg>
+      </button>
+      <button class="chip chip--icon" id="soundBtn" aria-label="Toggle interface sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="i"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+      <a href="#contact" class="btn btn--primary btn--sm" data-cursor="Let us talk"><span data-i18n="nav.cta">Start a project</span></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+
+  <div class="mega" id="mega">
+    <div class="mega__grid">
+      <div class="mega__col">
+        <h4 class="mega__h">Build</h4>
+        <a href="#capabilities" data-svc="ai"><b>AI &amp; Applied Intelligence</b><span>Agents, RAG, vision, forecasting</span></a>
+        <a href="#capabilities" data-svc="software"><b>Software Engineering</b><span>Web, mobile, platforms, APIs</span></a>
+        <a href="#capabilities" data-svc="product"><b>Product &amp; Experience Design</b><span>UX, design systems, brand</span></a>
+        <a href="#capabilities" data-svc="commerce"><b>Digital Commerce</b><span>Headless storefronts, PIM, payments</span></a>
+      </div>
+      <div class="mega__col">
+        <h4 class="mega__h">Run</h4>
+        <a href="#capabilities" data-svc="cloud"><b>Cloud &amp; Platform Engineering</b><span>Azure, AWS, Kubernetes, IaC</span></a>
+        <a href="#capabilities" data-svc="data"><b>Data &amp; Analytics</b><span>Lakehouse, pipelines, BI</span></a>
+        <a href="#capabilities" data-svc="managed"><b>Managed Services · 24/7</b><span>NOC, SOC, SRE on call</span></a>
+        <a href="#capabilities" data-svc="automation"><b>Automation &amp; Integration</b><span>iPaaS, RPA, ERP/CRM</span></a>
+      </div>
+      <div class="mega__col">
+        <h4 class="mega__h">Protect &amp; Advise</h4>
+        <a href="#capabilities" data-svc="security"><b>Cybersecurity</b><span>Pentest, SOC, NIS2, ISO 27001</span></a>
+        <a href="#capabilities" data-svc="compliance"><b>Compliance &amp; Trust</b><span>GDPR, EU AI Act, DORA</span></a>
+        <a href="#capabilities" data-svc="advisory"><b>Fractional CTO &amp; Advisory</b><span>Architecture, due diligence</span></a>
+        <a href="#capabilities" data-svc="emerging"><b>Emerging Tech Lab</b><span>IoT, edge, XR, spatial</span></a>
+      </div>
+      <div class="mega__feature">
+        <div class="mega__badge">Flagship</div>
+        <h3>ROYA&#8482; Enterprise Agent Platform</h3>
+        <p>Ship governed, auditable AI agents into your existing stack in weeks — with evaluation harnesses, guardrails and EU-hosted inference.</p>
+        <a href="#ai" class="btn btn--ghost btn--sm">Explore the studio &#8594;</a>
+        <div class="mega__stats"><span><b>93%</b> ticket deflection</span><span><b>6 wks</b> to production</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="palette__scrim" data-close></div>
+  <div class="palette__box">
+    <div class="palette__head">
+      <svg viewBox="0 0 24 24" class="i"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="paletteInput" type="text" placeholder="Search capabilities, cases, docs — or ask ROYA…" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette__body" id="paletteBody"></div>
+    <div class="palette__foot"><span><kbd>&#8593;</kbd><kbd>&#8595;</kbd> navigate</span><span><kbd>&#8629;</kbd> open</span><span><kbd>&#8984;K</kbd> toggle</span></div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero__inner">
+    <div class="hero__eyebrow reveal">
+      <span class="pulse"></span>
+      <span data-i18n="hero.eyebrow">Oslo · Norway — engineering for the intelligent enterprise</span>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="line"><span class="split" data-split>We build the</span></span>
+      <span class="line"><span class="split grad" data-split>systems that think</span></span>
+      <span class="line"><span class="split" data-split>for companies that lead.</span></span>
+    </h1>
+
+    <p class="hero__sub reveal" data-i18n="hero.sub">
+      RoyalTech is a Norwegian engineering studio designing AI platforms, cloud infrastructure, secure software and digital products — built to enterprise standard, delivered at startup speed.
+    </p>
+
+    <div class="hero__cta reveal">
+      <a href="#architect" class="btn btn--primary btn--lg magnetic" data-cursor="Build it">
+        <span data-i18n="hero.cta1">Design your solution</span>
+        <svg viewBox="0 0 24 24" class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="btn btn--glass btn--lg magnetic" id="heroAsk" data-cursor="Ask ROYA">
+        <span class="orb"></span><span data-i18n="hero.cta2">Ask ROYA anything</span>
+      </button>
+    </div>
+
+    <div class="hero__metrics reveal">
+      <div class="metric"><b class="count" data-to="248" data-suffix="+">0</b><span data-i18n="hero.m1">Systems shipped</span></div>
+      <div class="metric"><b class="count" data-to="99.98" data-dec="2" data-suffix="%">0</b><span data-i18n="hero.m2">Platform uptime</span></div>
+      <div class="metric"><b class="count" data-to="17" data-suffix="">0</b><span data-i18n="hero.m3">Countries served</span></div>
+      <div class="metric"><b class="count" data-to="4.9" data-dec="1" data-suffix="/5">0</b><span data-i18n="hero.m4">Client rating</span></div>
+    </div>
+  </div>
+
+  <div class="hero__hud" aria-hidden="true">
+    <div class="hud__row"><span class="hud__k">STATUS</span><span class="hud__v ok">ALL SYSTEMS NOMINAL</span></div>
+    <div class="hud__row"><span class="hud__k">REGION</span><span class="hud__v">EU-NORTH-1 · OSLO</span></div>
+    <div class="hud__row"><span class="hud__k">LATENCY</span><span class="hud__v" id="hudLat">— ms</span></div>
+    <div class="hud__spark"><svg viewBox="0 0 120 28" preserveAspectRatio="none"><polyline id="hudSpark" fill="none" stroke="currentColor" stroke-width="1.4" points=""/></svg></div>
+  </div>
+
+  <a href="#trust" class="hero__scroll" aria-label="Scroll"><i></i><span>SCROLL</span></a>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section class="trust" id="trust">
+  <p class="trust__label reveal" data-i18n="trust.label">Trusted by teams building critical infrastructure, regulated platforms and category-defining products</p>
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="mqTrack"></div></div>
+  <div class="trust__badges reveal">
+    <span class="tbadge">ISO 27001 aligned</span>
+    <span class="tbadge">GDPR by design</span>
+    <span class="tbadge">EU AI Act ready</span>
+    <span class="tbadge">NIS2 advisory</span>
+    <span class="tbadge">WCAG 2.2 AA</span>
+    <span class="tbadge">SOC-grade monitoring</span>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section class="section" id="capabilities">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">01</span>
+      <h2 class="shead__title" data-i18n="cap.title">Twelve capabilities.<br>One accountable partner.</h2>
+      <p class="shead__sub" data-i18n="cap.sub">Most vendors sell you a slice. We own the whole system — strategy, design, build, security and the pager at 3am. Select a capability to explore how we deliver it.</p>
+    </header>
+
+    <div class="cap">
+      <div class="cap__grid" id="capGrid"></div>
+      <aside class="cap__detail" id="capDetail" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI STUDIO ================= -->
+<section class="section section--ai" id="ai">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">02</span>
+      <h2 class="shead__title" data-i18n="ai.title">The AI Studio.<br><span class="grad">Meet ROYA&#8482;.</span></h2>
+      <p class="shead__sub" data-i18n="ai.sub">Our agent platform turns your documents, data and workflows into a governed AI colleague. Try a live simulation below — then let us wire it to your real systems.</p>
+    </header>
+
+    <div class="studio reveal">
+      <div class="studio__side">
+        <div class="studio__caps">
+          <h4>What ROYA runs</h4>
+          <button class="acap is-on" data-cap="rag"><i></i><b>Retrieval (RAG)</b><span>Grounded on your knowledge base</span></button>
+          <button class="acap is-on" data-cap="tools"><i></i><b>Tool calling</b><span>CRM, ERP, ticketing, calendars</span></button>
+          <button class="acap is-on" data-cap="guard"><i></i><b>Guardrails</b><span>PII redaction, policy, refusals</span></button>
+          <button class="acap" data-cap="voice"><i></i><b>Voice &amp; telephony</b><span>Inbound and outbound calls</span></button>
+          <button class="acap" data-cap="vision"><i></i><b>Vision &amp; OCR</b><span>Invoices, forms, inspection</span></button>
+          <button class="acap is-on" data-cap="audit"><i></i><b>Audit trail</b><span>Every answer traceable</span></button>
+        </div>
+        <div class="studio__meters">
+          <div class="meter"><span>Grounding</span><i><b id="mGround" style="width:92%"></b></i><em>92%</em></div>
+          <div class="meter"><span>Latency</span><i><b id="mLat" style="width:78%"></b></i><em>310ms</em></div>
+          <div class="meter"><span>Cost / 1k</span><i><b id="mCost" style="width:34%"></b></i><em>$0.42</em></div>
+        </div>
+      </div>
+
+      <div class="studio__chat">
+        <div class="studio__bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="studio__title">ROYA · enterprise agent — sandbox</span>
+          <span class="studio__live"><i></i>LIVE</span>
+        </div>
+        <div class="studio__log" id="studioLog"></div>
+        <div class="studio__suggest" id="studioSuggest"></div>
+        <form class="studio__input" id="studioForm" autocomplete="off">
+          <input id="studioText" placeholder="Ask about services, pricing, security, timelines…" aria-label="Message ROYA">
+          <button class="btn btn--primary btn--sm" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" class="i"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="aigrid">
+      <article class="aicard reveal tilt"><h4>Agentic automation</h4><p>Multi-step agents that read, decide and act across your stack — with human approval gates where it matters.</p></article>
+      <article class="aicard reveal tilt"><h4>Private &amp; EU-hosted</h4><p>Model gateways in EU regions, zero-retention routing, and on-prem options for regulated workloads.</p></article>
+      <article class="aicard reveal tilt"><h4>Evaluation harness</h4><p>Golden datasets, regression suites and drift alerts, so quality is measured — not hoped for.</p></article>
+      <article class="aicard reveal tilt"><h4>Human handoff</h4><p>Seamless escalation to your team with full context, transcript and suggested resolution.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUTION ARCHITECT ================= -->
+<section class="section" id="architect">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">03</span>
+      <h2 class="shead__title" data-i18n="arch.title">The Solution Architect</h2>
+      <p class="shead__sub" data-i18n="arch.sub">Answer four questions. Our engine composes a delivery blueprint — architecture, team shape, timeline and investment band — in real time. No forms, no waiting.</p>
+    </header>
+
+    <div class="arch reveal" id="arch">
+      <div class="arch__steps">
+        <div class="arch__prog"><i id="archProg"></i></div>
+        <div class="arch__stage" id="archStage"></div>
+        <div class="arch__nav">
+          <button class="btn btn--ghost btn--sm" id="archBack">&#8592; Back</button>
+          <span class="arch__count" id="archCount">Step 1 of 4</span>
+          <button class="btn btn--primary btn--sm" id="archNext">Next &#8594;</button>
+        </div>
+      </div>
+      <aside class="arch__out" id="archOut" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">04</span>
+      <h2 class="shead__title" data-i18n="work.title">Proof, not promises.</h2>
+      <p class="shead__sub" data-i18n="work.sub">Selected engagements. Numbers are measured post-launch against an agreed baseline.</p>
+    </header>
+    <div class="work__filters reveal" id="workFilters"></div>
+    <div class="work__grid" id="workGrid"></div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section section--proc" id="process">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">05</span>
+      <h2 class="shead__title" data-i18n="proc.title">How a RoyalTech<br>engagement runs.</h2>
+      <p class="shead__sub" data-i18n="proc.sub">A transparent operating rhythm. You always know what is being built, what it costs, and what happens next.</p>
+    </header>
+    <ol class="proc" id="proc"></ol>
+  </div>
+</section>
+
+<!-- ================= PLATFORM / STACK ================= -->
+<section class="section" id="platform">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">06</span>
+      <h2 class="shead__title" data-i18n="stack.title">The engineering platform</h2>
+      <p class="shead__sub" data-i18n="stack.sub">Opinionated defaults that make delivery fast and safe. Hover a node to inspect the layer.</p>
+    </header>
+    <div class="stack reveal">
+      <div class="stack__orbit" id="orbit"><div class="stack__core"><b>Royal<br>Core</b></div></div>
+      <div class="stack__info" id="stackInfo">
+        <h4>Royal Core</h4>
+        <p>Our delivery baseline: hardened IaC, CI/CD with policy gates, observability, secret management and a design system — provisioned on day one, not month six.</p>
+        <ul><li>Provisioned in &lt; 48 hours</li><li>SLSA-aligned build pipeline</li><li>Golden-path templates per stack</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRESENCE ================= -->
+<section class="section section--globe" id="presence">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">07</span>
+      <h2 class="shead__title" data-i18n="glob.title">Norwegian roots.<br>Global reach.</h2>
+      <p class="shead__sub" data-i18n="glob.sub">Delivery hubs and follow-the-sun support across three continents, anchored by an Oslo engineering core.</p>
+    </header>
+    <div class="globe reveal">
+      <canvas id="globeC" aria-hidden="true"></canvas>
+      <div class="globe__legend" id="globeLegend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section" id="voices">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">08</span>
+      <h2 class="shead__title" data-i18n="voice.title">What partners say</h2>
+    </header>
+    <div class="voices reveal">
+      <div class="voices__stage" id="voiceStage"></div>
+      <div class="voices__nav"><button id="vPrev" aria-label="Previous">&#8592;</button><div class="voices__dots" id="voiceDots"></div><button id="vNext" aria-label="Next">&#8594;</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENGAGEMENT MODELS ================= -->
+<section class="section" id="engage">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">09</span>
+      <h2 class="shead__title" data-i18n="eng.title">Engagement models</h2>
+      <p class="shead__sub" data-i18n="eng.sub">Clear commercial shapes. Transparent rates. No lock-in, no surprise change requests.</p>
+    </header>
+    <div class="plans" id="plans"></div>
+    <p class="plans__note">All figures are indicative ranges in NOK excl. VAT. Final scope is fixed after a paid discovery sprint, credited against delivery.</p>
+  </div>
+</section>
+
+<!-- ================= INSIGHTS ================= -->
+<section class="section" id="insights">
+  <div class="wrap">
+    <header class="shead reveal">
+      <span class="shead__num">10</span>
+      <h2 class="shead__title" data-i18n="ins.title">Field notes</h2>
+      <p class="shead__sub" data-i18n="ins.sub">What we are learning, building and arguing about.</p>
+    </header>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="wrap wrap--narrow">
+    <header class="shead reveal">
+      <span class="shead__num">11</span>
+      <h2 class="shead__title" data-i18n="faq.title">Questions, answered</h2>
+    </header>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section section--contact" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="contact__left reveal">
+        <span class="shead__num">12</span>
+        <h2 class="contact__title" data-i18n="ct.title">Let us build<br>something <span class="grad">inevitable</span>.</h2>
+        <p class="contact__sub" data-i18n="ct.sub">Tell us the problem. Within one working day you will get a named engineer, an honest opinion, and a route to a decision.</p>
+        <ul class="contact__list">
+          <li><span>Email</span><a href="mailto:info@royaltech.no">info@royaltech.no</a></li>
+          <li><span>Studio</span><b>Oslo, Norway</b></li>
+          <li><span>Response</span><b>&lt; 24h on business days</b></li>
+          <li><span>NDA</span><b>Signed before first call, on request</b></li>
+        </ul>
+        <div class="contact__seal"><i></i><div><b>Delivery guarantee</b><span>Fixed-scope sprints. If we miss an agreed milestone, you do not pay for it.</span></div></div>
+      </div>
+
+      <form class="form reveal" id="form" novalidate>
+        <div class="form__prog"><i id="formProg"></i></div>
+        <div class="form__steps" id="formSteps"></div>
+        <div class="form__foot">
+          <button type="button" class="btn btn--ghost btn--sm" id="formBack">&#8592; Back</button>
+          <button type="button" class="btn btn--primary" id="formNext">Continue &#8594;</button>
+        </div>
+        <p class="form__legal">By submitting you agree to our processing of your details under GDPR. We never share your data.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a class="brand brand--lg" href="#home">
+          <span class="brand__mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 68 L18 36 L34 50 L50 26 L66 50 L82 36 L82 68 Z M18 76 L82 76" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <span class="brand__text">Royal<b>Tech</b></span>
+        </a>
+        <p>Engineering the intelligent enterprise from Oslo, Norway. Building systems that are fast, secure, accessible and genuinely useful.</p>
+        <div class="foot__social">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" class="i"><path d="M5 9v10M5 5.5v.01M10 19v-6a3 3 0 0 1 6 0v6"/></svg></a>
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" class="i"><path d="M9 19c-4 1.2-4-2.2-6-2.7m12 5.2v-3.6a3.1 3.1 0 0 0-.9-2.4c2.9-.3 6-1.4 6-6.4a5 5 0 0 0-1.3-3.4 4.6 4.6 0 0 0-.1-3.5S17.6 2 15 3.8a12.3 12.3 0 0 0-6.4 0C6 2 5.2 2.2 5.2 2.2A4.6 4.6 0 0 0 5.1 5.7 5 5 0 0 0 3.8 9.1c0 5 3 6.1 5.9 6.4a3.1 3.1 0 0 0-.9 2.4V22"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" class="i"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        </div>
+      </div>
+      <div class="foot__cols">
+        <div><h5>Capabilities</h5><a href="#capabilities">AI &amp; Intelligence</a><a href="#capabilities">Software Engineering</a><a href="#capabilities">Cloud &amp; Platform</a><a href="#capabilities">Data &amp; Analytics</a><a href="#capabilities">Cybersecurity</a><a href="#capabilities">Managed Services</a></div>
+        <div><h5>Company</h5><a href="#work">Work</a><a href="#process">Process</a><a href="#insights">Field notes</a><a href="#engage">Engagement</a><a href="#contact">Contact</a><a href="#">Careers</a></div>
+        <div><h5>Trust</h5><a href="#">Security posture</a><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="#">Accessibility statement</a><a href="#">Sub-processors</a><a href="#">Status</a></div>
+      </div>
+    </div>
+    <div class="foot__bot">
+      <span>&copy; <span id="yr"></span> RoyalTech AS · Org. nr. 000 000 000 · Oslo, Norway</span>
+      <span class="foot__made">Designed &amp; engineered in-house · <b id="perfTag">—</b></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= AI DOCK ================= -->
+<button class="dock" id="dock" aria-label="Open ROYA assistant">
+  <span class="dock__orb"></span>
+  <span class="dock__txt">Ask ROYA</span>
+  <span class="dock__ping"></span>
+</button>
+
+<div class="assist" id="assist" role="dialog" aria-label="ROYA assistant" hidden>
+  <div class="assist__head">
+    <div class="assist__id"><span class="dock__orb"></span><div><b>ROYA</b><span>RoyalTech intelligence · online</span></div></div>
+    <button id="assistClose" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="assist__log" id="assistLog"></div>
+  <div class="assist__quick" id="assistQuick"></div>
+  <form class="assist__input" id="assistForm" autocomplete="off">
+    <input id="assistText" placeholder="Ask about services, security, price, timelines…" aria-label="Message ROYA">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" class="i"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/gl.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/roya.js"></script>
+<script src="assets/js/sections.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
