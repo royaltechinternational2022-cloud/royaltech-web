@@ -72,7 +72,7 @@ void main(){
   vec3 lit   = vec3(1.000, 0.435, 0.612);   // #FF6F9C
   vec3 cool  = vec3(0.235, 0.290, 0.388);   // slate
 
-  vec3 col = mix(deep * 0.55, ras, clamp(f * 1.55, 0.0, 1.0));
+  vec3 col = mix(deep * 0.30, ras, clamp(f * 1.45, 0.0, 1.0));
   col = mix(col, lit, clamp(length(r) * 0.52, 0.0, 1.0));
   col += cool * pow(clamp(q.x, 0.0, 1.0), 3.6) * 0.10;
 
@@ -88,7 +88,7 @@ void main(){
   // Text sits directly on top of this field, so its luminance is capped
   // well below the body surface rather than left to the noise function.
   col = col / (1.0 + col * 2.6);
-  col *= 0.40;
+  col *= 0.26;
 
   // stars only where the field is dim
   float sky = 1.0 - clamp(f * 1.4, 0.0, 1.0);
@@ -97,7 +97,7 @@ void main(){
 
   // light theme: invert into a soft paper wash
   vec3 lightCol = 1.0 - col * 1.25;
-  lightCol = mix(vec3(1.000, 0.988, 0.992), lightCol, 0.22);
+  lightCol = mix(vec3(1.000, 0.992, 0.996), lightCol, 0.14);
   col = mix(col, lightCol, uLight);
 
   gl_FragColor = vec4(col, 1.0);

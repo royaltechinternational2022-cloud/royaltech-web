@@ -32,7 +32,6 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : `<link rel="canonical
 <meta property="og:description" content="${p.desc}">
 <meta property="og:image" content="https://swiftsync.no/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,8 +52,8 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : `<link rel="canonical
 <header class="nav stuck" id="nav">
   <div class="nav__wrap">
     <a class="brand" href="index.html" data-cursor="Home" aria-label="SwiftSync home">
-      <img class="brand__mark" src="assets/img/mark.svg" alt="" width="34" height="34">
-      <span class="brand__text">Swift<b>Sync</b></span>
+      <img class="brand__logo brand__logo--light" src="assets/img/logo-dark.png" alt="SwiftSync Digital" width="609" height="403">
+      <img class="brand__logo brand__logo--dark" src="assets/img/logo.png" alt="" width="609" height="403" aria-hidden="true">
     </a>
     <nav class="nav__links" aria-label="Primary">
       <a href="index.html#capabilities" class="nlink"><span>Services</span></a>
@@ -83,7 +82,8 @@ const foot = `</main>
   <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
-        <img class="foot__logo" src="assets/img/logo.svg" alt="SwiftSync Digital" width="300" height="64">
+        <img class="foot__logo foot__logo--light" src="assets/img/logo-dark.png" alt="SwiftSync Digital" width="609" height="403">
+        <img class="foot__logo foot__logo--dark" src="assets/img/logo.png" alt="" width="609" height="403" aria-hidden="true">
         <p>An Oslo engineering studio delivering across Norway.</p>
         ${social}
       </div>
@@ -484,7 +484,7 @@ const notFound = head({ title: 'Page not found', desc: 'That page does not exist
   + `
 <section class="oops">
   <div>
-    <img class="oops__crest" src="assets/img/crest-256.png" alt="" width="256" height="282">
+    <img class="oops__crest" src="assets/img/logo-dark.png" alt="" width="609" height="403">
     <div class="oops__code">ERROR 404</div>
     <h1>This page went<br>somewhere else.</h1>
     <p>The link may be old, or we may have moved something. Either way, the crest is still here and so are we.</p>
