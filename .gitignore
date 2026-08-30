@@ -1,6 +1,9 @@
 .DS_Store
 .deploytree/
 .vercel/
+SS/build/
+SS/dist/
+SS/node_modules/
 build/
 dist/
 node_modules/

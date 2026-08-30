@@ -1,0 +1,15 @@
+{
+  "name": "swiftsync-web",
+  "version": "1.0.0",
+  "description": "SwiftSync Digital — swiftsync.no",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "pages": "node tools/pages.mjs",
+    "start": "npx serve -l 4322 ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.72.0",
+    "nodemailer": "^6.9.14"
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="SwiftSync Digital">
+  <defs>
+    <linearGradient id="ssgw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B01A50"/>
+      <stop offset=".55" stop-color="#E0316B"/>
+      <stop offset="1" stop-color="#FF6F9C"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-12 32 32)" fill="none" stroke="url(#ssgw)" stroke-width="7" stroke-linecap="round">
+    <path d="M50 26a19 19 0 0 0-33-8"/>
+    <path d="M14 38a19 19 0 0 0 33 8"/>
+  </g>
+  <g transform="rotate(-12 32 32)" fill="url(#ssgw)">
+    <path d="M17 8.5l1.6 10.6-10.2-3z"/>
+    <path d="M47 55.5l-1.6-10.6 10.2 3z"/>
+  </g>
+  <text x="76" y="41" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="25" font-weight="800" letter-spacing="-1.1" fill="currentColor">SwiftSync</text>
+  <text x="76" y="55" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="3.4" fill="#8A8496">DIGITAL</text>
+</svg>
