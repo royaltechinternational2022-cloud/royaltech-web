@@ -35,7 +35,7 @@
 .nav{position:fixed;top:0;left:0;right:0;z-index:800;transition:background .5s var(--e),border-color .5s,backdrop-filter .5s;border-bottom:1px solid transparent}
 .nav.stuck{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(26px) saturate(160%);border-bottom-color:var(--line)}
 .nav.hide{transform:translateY(-102%);transition:transform .5s var(--e)}
-.nav__wrap{max-width:var(--maxw);margin-inline:auto;padding:10px var(--pad);display:flex;align-items:center;gap:24px}
+.nav__wrap{max-width:var(--maxw);margin-inline:auto;padding:14px var(--pad);display:flex;align-items:center;gap:24px}
 
 .brand{display:flex;align-items:center;gap:11px;font-family:var(--f-display);font-size:19px;letter-spacing:-.03em;font-weight:600}
 .brand__text b{font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -327,31 +327,10 @@ html[data-lang="ta"] .hero__title .line,html[data-lang="si"] .hero__title .line{
    keyboard and screen-reader users. */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-
-/* ============================================================
-   Brand lockup
-   The logo is drawn white for a coloured ground, so the light
-   theme gets a raspberry recolour and the dark theme gets the
-   artwork as drawn. Only one is ever rendered.
-   ============================================================ */
-.brand{display:flex;align-items:center}
-.brand__logo{height:62px;width:auto;transition:transform .45s var(--e)}
-.brand:hover .brand__logo{transform:scale(1.04)}
-.brand__logo--dark{display:none}
-html[data-theme="dark"] .brand__logo--light{display:none}
-html[data-theme="dark"] .brand__logo--dark{display:block}
-
-.foot__logo{width:186px;height:auto;margin-bottom:12px}
-.foot__logo--dark{display:none}
-html[data-theme="dark"] .foot__logo--light{display:none}
-html[data-theme="dark"] .foot__logo--dark{display:block}
-
-.boot__mark img{width:180px;height:auto;margin:0 auto}
-html[data-theme="dark"] .boot__mark img{filter:brightness(0) invert(1) sepia(1) saturate(6) hue-rotate(300deg)}
-
-.oops__crest{width:220px;height:auto;margin:0 auto 28px;opacity:1;filter:none}
-
-@media(max-width:640px){
-  .brand__logo{height:46px}
-  .foot__logo{width:158px}
-}
+/* ---------- SwiftSync wordmark ---------- */
+.brand__mark{width:32px;height:32px;flex:none;transition:transform .5s var(--e)}
+.brand:hover .brand__mark{transform:rotate(180deg)}
+.brand__text{font-family:var(--f-display);font-size:20px;font-weight:800;letter-spacing:-.045em}
+.brand__text b{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot__logo{width:210px;height:auto;margin-bottom:10px;color:var(--text)}
+html[data-theme="dark"] .foot__logo{filter:invert(1) hue-rotate(180deg)}
