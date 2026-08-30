@@ -63,3 +63,12 @@
 
 /* ---------- simple page footer spacing ---------- */
 .foot--page{margin-top:0}
+
+/* Details RoyalTech must supply before publishing. Deliberately loud:
+   these should be impossible to miss on a proof-read. */
+.fill{
+  background:linear-gradient(0deg,rgba(201,162,39,.22),rgba(201,162,39,.22));
+  color:var(--au-lit);border-bottom:1px dashed var(--au);
+  padding:1px 5px;border-radius:3px;font-family:var(--f-mono);font-size:.86em;
+}
+html[data-theme="light"] .fill{color:#6A4E0E}

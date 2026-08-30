@@ -1,5 +1,7 @@
 .DS_Store
 .vercel/
 build/
+dist/
 node_modules/
 package-lock.json
+royaltech-hostinger.zip
