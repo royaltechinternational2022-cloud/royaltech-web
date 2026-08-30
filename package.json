@@ -5,6 +5,8 @@
   "scripts": {
     "bundle": "node tools/bundle.mjs",
     "pages": "node tools/pages.mjs",
+    "dist": "node tools/dist.mjs",
+    "deploy": "node tools/deploy-hostinger.mjs",
     "start": "npx serve -l 4321 ."
   },
   "repository": {

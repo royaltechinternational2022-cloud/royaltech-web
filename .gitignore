@@ -1,4 +1,5 @@
 .DS_Store
+.deploytree/
 .vercel/
 build/
 dist/
