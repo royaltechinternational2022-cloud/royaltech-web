@@ -412,10 +412,16 @@
     let frames = 0, last = performance.now(), started = Date.now();
 
     function tick(now) {
+      // A backgrounded tab pauses requestAnimationFrame, so the first
+      // sample after it wakes reads as ~0fps and the panel looks broken.
+      // Discard that window rather than reporting it.
+      if (document.hidden) { frames = 0; last = now; requestAnimationFrame(tick); return; }
       frames++;
       if (now - last >= 1000) {
         const fps = Math.round(frames * 1000 / (now - last));
+        const trustworthy = frames > 4;
         frames = 0; last = now;
+        if (!trustworthy) { requestAnimationFrame(tick); return; }
         if (fpsEl) fpsEl.textContent = fps;
         if (msEl) msEl.textContent = (1000 / Math.max(fps, 1)).toFixed(1);
         // A live readout must not cry wolf. A slower device is not a
