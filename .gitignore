@@ -9,3 +9,10 @@ dist/
 node_modules/
 package-lock.json
 royaltech-hostinger.zip
+
+# RoyalTech Arbeidsrom (admin)
+.env
+*.env
+!.env.example
+admin/storage/*
+!admin/storage/.htaccess
