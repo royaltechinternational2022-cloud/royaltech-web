@@ -22,6 +22,13 @@ for (const f of files) {
 }
 cpSync('assets', join(OUT, 'assets'), { recursive: true });
 
+// RoyalTech Arbeidsrom (/admin): PHP-app. Tester, lokal lagring, lokal .env og dev-router publiseres ikke.
+const ADMIN_SKIP = [/^admin\/tests(\/|$)/, /^admin\/storage\/(?!\.htaccess$)/, /^admin\/\.env$/, /^admin\/dev-router\.php$/, /\.md$/];
+cpSync('admin', join(OUT, 'admin'), {
+  recursive: true,
+  filter: (src) => !ADMIN_SKIP.some((re) => re.test(src.replace(/\\/g, '/'))),
+});
+
 // tally
 let bytes = 0, count = 0;
 (function walk(dir) {
